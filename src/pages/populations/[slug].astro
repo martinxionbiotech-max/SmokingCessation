@@ -22,8 +22,12 @@ const hasBody = Boolean(population.body?.trim());
 
 const site = siteUrl(SITE.site);
 const url = `${site}/populations/${p.slug}/`;
-const updatedISO = '2026-11-21';
-const updatedLabel = '21 November 2026';
+const fallbackISO = '2026-11-21';
+const fallbackLabel = '21 November 2026';
+const parsedReview = p.lastReviewed ? new Date(p.lastReviewed) : null;
+const updatedISO =
+  parsedReview && !Number.isNaN(parsedReview.getTime()) ? parsedReview.toISOString().slice(0, 10) : fallbackISO;
+const updatedLabel = p.lastReviewed ?? fallbackLabel;
 
 const metadata = {
   title: seoTitle(`${p.title} | Quit Smoking Hub`),
