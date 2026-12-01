@@ -14,7 +14,7 @@ const populations = (await getCollection('population')).sort((a, b) => a.data.ti
 const metadata = {
   title: 'Quitting Smoking in Special Situations | Quit Smoking Hub',
   description:
-    "Quitting guidance for pregnancy, heart and lung disease, asthma, diabetes, cancer, kidney disease, ADHD, PAD, Crohn's, gum disease, arthritis, psoriasis.",
+    "Quitting guidance for pregnancy, heart and lung disease, asthma, diabetes, cancer, kidney disease, ADHD, PAD, Crohn's, arthritis, lupus, MS, osteoporosis.",
 };
 
 const pageSchema = {
@@ -22,7 +22,7 @@ const pageSchema = {
   '@type': 'CollectionPage',
   headline: 'Quitting Smoking in Special Situations | Quit Smoking Hub',
   name: 'Quitting Smoking in Special Situations | Quit Smoking Hub',
-  description: "Quitting guidance for pregnancy, heart and lung disease, asthma, diabetes, cancer, kidney disease, ADHD, PAD, Crohn's, gum disease, arthritis, psoriasis.",
+  description: "Quitting guidance for pregnancy, heart and lung disease, asthma, diabetes, cancer, kidney disease, ADHD, PAD, Crohn's, arthritis, lupus, MS, osteoporosis.",
   url: `${String(SITE.site).replace(/\/$/, '')}/populations/`,
   mainEntityOfPage: `${String(SITE.site).replace(/\/$/, '')}/populations/`,
   isPartOf: { '@id': `${SITE.site}/#website` },
@@ -50,8 +50,9 @@ const pageSources = [
     </h1>
     <p class="mt-4 max-w-3xl mx-auto text-lg text-muted text-center">
       Pregnancy, heart and lung disease, asthma, diabetes, cancer, kidney disease, ADHD, later life, PAD, Crohn's
-      disease, gum disease, rheumatoid arthritis, psoriasis, smoking and vaping — these change the approach to
-      quitting. Here is what the evidence says for each, plainly.
+      disease, gum disease, rheumatoid arthritis, psoriasis, lupus, multiple sclerosis, osteoporosis, abdominal aortic
+      aneurysm, erectile dysfunction, and smoking and vaping — these change the approach to quitting. Here is what the
+      evidence says for each, plainly.
     </p>
   </section>
   <p class="mx-auto max-w-4xl px-4 sm:px-6 pb-2 text-xs text-muted dark:text-slate-400">Maintained by <span class="font-semibold">SmokingCessationHub Tech Team</span></p>
