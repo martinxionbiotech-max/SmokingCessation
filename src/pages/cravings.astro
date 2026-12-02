@@ -1,6 +1,7 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Sources from '~/components/common/Sources.astro';
+import EvidenceBehind from '~/components/common/EvidenceBehind.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
 import ReviewStatement from '~/components/common/ReviewStatement.astro';
@@ -819,6 +820,8 @@ const inline = 'text-primary underline decoration-1 underline-offset-2';
       </div>
     </div>
   </nav>
+
+  <EvidenceBehind ids={['R-001', 'R-002', 'R-003', 'R-007', 'R-008']} />
 
   <Sources sources={pageSources} />
   <CallToAction

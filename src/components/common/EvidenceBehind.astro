@@ -1,0 +1,57 @@
+---
+/**
+ * Compact "Evidence behind this page" block for core long-form pages.
+ *
+ * It names the research records the page leans on and links each one to its
+ * entry in /evidence/. It does not add new claims; the record summaries,
+ * limitations and page citations live on the evidence page.
+ */
+import { getCollection } from 'astro:content';
+
+export interface Props {
+  ids: string[];
+}
+
+const { ids } = Astro.props;
+const research = await getCollection('research');
+const byId = new Map(research.map((r) => [r.data.researchId, r]));
+const records = ids.map((id) => byId.get(id)).filter((r): r is NonNullable<typeof r> => Boolean(r));
+---
+
+{
+  records.length > 0 && (
+    <section class="mx-auto max-w-4xl px-4 sm:px-6 pb-4">
+      <div class="rounded-lg border border-gray-200 dark:border-slate-700 p-5 text-sm">
+        <h2 class="text-lg font-bold font-heading mb-2">Evidence behind this page</h2>
+        <p class="text-muted dark:text-slate-400">
+          The claims above lean on these records in our research register. Each entry states what the source found,
+          how strong the evidence is and what it cannot tell you.
+        </p>
+        <ul class="mt-3 space-y-1.5">
+          {records.map((r) => (
+            <li class="text-muted dark:text-slate-400">
+              <a
+                href={`/evidence/#${r.data.researchId.toLowerCase()}`}
+                class="text-primary underline decoration-1 underline-offset-2"
+              >
+                {r.data.researchId} — {r.data.title}
+              </a>
+              <span class="text-xs">
+                ({r.data.year}
+                {r.data.year ? ', ' : ''}
+                {r.data.evidenceStrength.toLowerCase()} evidence)
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-3 text-xs text-muted dark:text-slate-500">
+          The full register — including limitations and the pages that cite each record — is on the{' '}
+          <a href="/evidence/" class="text-primary underline decoration-1 underline-offset-2">
+            evidence base page
+          </a>
+          .
+        </p>
+      </div>
+    </section>
+  )
+}

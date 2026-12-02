@@ -37,6 +37,7 @@ export const headerData = {
     {
       text: 'About',
       links: [
+        { text: 'Evidence Base', href: getPermalink('/evidence') },
         { text: 'Research Highlights', href: getPermalink('/research') },
         { text: 'Methodology', href: getPermalink('/methodology') },
         { text: 'Medical Disclaimer', href: getPermalink('/disclaimer') },
@@ -81,6 +82,7 @@ export const footerData = {
       title: 'Resources',
       links: [
         { text: 'Data & Research Center', href: 'https://data.smokingcessationhub.com' },
+        { text: 'Evidence Base', href: getPermalink('/evidence') },
         { text: 'Research Highlights', href: getPermalink('/research') },
         { text: 'Methodology', href: getPermalink('/methodology') },
         { text: 'Editorial Policy', href: getPermalink('/editorial-policy') },

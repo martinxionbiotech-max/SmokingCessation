@@ -1,0 +1,389 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import ReviewStatement from '~/components/common/ReviewStatement.astro';
+import Sources from '~/components/common/Sources.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { SITE } from 'astrowind:config';
+import { seoDescription, seoTitle } from '~/utils/seo';
+import { authorRef, dateFields, organizationRef, siteUrl } from '~/utils/schema';
+import evidenceMap from '~/data/evidence-map.json';
+
+const research = (await getCollection('research')).sort((a, b) =>
+  a.data.researchId.localeCompare(b.data.researchId)
+);
+const byId = new Map(research.map((r) => [r.data.researchId, r]));
+const pageLinks = evidenceMap.records as Record<string, Array<{ url: string; label: string }>>;
+const pagesFor = (id: string) => pageLinks[id] ?? [];
+
+const groups = [
+  {
+    title: 'Guidelines, reports and the global picture',
+    blurb:
+      'The documents that set the standard of care. They are not trials themselves; they weigh the trial evidence and say what health systems should offer.',
+    ids: ['R-010', 'R-011', 'R-012', 'R-014'],
+  },
+  {
+    title: 'Medication evidence',
+    blurb:
+      'Systematic reviews, a network meta-analysis and the trials that changed how the main cessation medicines are judged.',
+    ids: ['R-001', 'R-002', 'R-003', 'R-008', 'R-015', 'R-016', 'R-017'],
+  },
+  {
+    title: 'Quitting methods and behaviour',
+    blurb: 'Evidence about how people stop, not only what they take.',
+    ids: ['R-004'],
+  },
+  {
+    title: 'Withdrawal, craving and long-term risk',
+    blurb:
+      'What withdrawal looks like, how long it lasts, and what the long-term cohort data say about stopping at different ages.',
+    ids: ['R-006', 'R-007'],
+  },
+  {
+    title: 'E-cigarettes',
+    blurb:
+      'A fast-moving evidence base. The register keeps the versions separate so a 2021 finding is never presented as the current one.',
+    ids: ['R-005', 'R-009', 'R-013'],
+  },
+];
+
+const site = siteUrl(SITE.site);
+const url = `${site}/evidence/`;
+
+const metadata = {
+  title: seoTitle('Evidence Base and Research Register | Quit Smoking Hub'),
+  description: seoDescription(
+    'How this site grades its evidence: every research record, what it supports, its limits, and the pages that cite it. No clinical review is claimed.'
+  ),
+};
+
+const pageSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Evidence base and research register',
+    name: 'Evidence base and research register',
+    description:
+      'A public register of the research records behind Quit Smoking Hub: what each record found, its limitations, its evidence grade and the pages that cite it.',
+    url,
+    mainEntityOfPage: url,
+    isPartOf: { '@id': `${site}/#website` },
+    author: authorRef(SITE.site),
+    publisher: organizationRef(SITE.site),
+    ...dateFields(undefined, '2026-12-02'),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    headline: 'Evidence base and research register',
+    name: 'Evidence base and research register',
+    description:
+      'A public register of the research records behind Quit Smoking Hub, with findings, limitations, evidence grades and page citations.',
+    url,
+    mainEntityOfPage: url,
+    isPartOf: { '@id': `${site}/#website` },
+    author: authorRef(SITE.site),
+    publisher: organizationRef(SITE.site),
+    ...dateFields(undefined, '2026-12-02'),
+  },
+];
+
+const totalLinks = research.reduce((sum, r) => sum + pagesFor(r.data.researchId).length, 0);
+
+const pageSources = [
+  {
+    label: 'Data Center — full research register (R-001 to R-017)',
+    url: 'https://data.smokingcessationhub.com/research/',
+  },
+  {
+    label: 'WHO — Clinical treatment guideline for tobacco cessation in adults (2024)',
+    url: 'https://www.who.int/publications/i/item/9789240096431',
+  },
+  {
+    label: 'USPSTF — Tobacco smoking cessation in adults, including pregnant persons (2021)',
+    url: 'https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/tobacco-use-in-adults-and-pregnant-women-counseling-and-interventions',
+  },
+  {
+    label: 'NICE — Tobacco: preventing uptake, promoting quitting and treating dependence (NG209)',
+    url: 'https://www.nice.org.uk/guidance/ng209',
+  },
+  {
+    label: 'Cochrane Library — Nicotine replacement therapy for smoking cessation (CD000146)',
+    url: 'https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD000146.pub4/full',
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={pageSchema} />
+  <Breadcrumbs bar items={[{ text: 'Home', href: '/' }, { text: 'Evidence base' }]} />
+
+  <section class="relative mx-auto max-w-4xl px-4 sm:px-6 pt-8 md:pt-12 pb-4">
+    <p class="text-base font-bold tracking-wide uppercase text-secondary mb-2 text-center">Evidence</p>
+    <h1 class="text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading text-heading text-center">
+      Evidence base and research register
+    </h1>
+    <p class="mt-4 max-w-3xl mx-auto text-lg text-muted text-center">
+      Every medical claim on this site has to point back to a published record. This page is the index: the{' '}
+      {research.length} records we rely on, what each one found, where its limits are, and which pages use it.
+    </p>
+  </section>
+
+  <p class="mx-auto max-w-4xl px-4 sm:px-6 pb-2 text-xs text-muted dark:text-slate-400">
+    Maintained by <span class="font-semibold">SmokingCessationHub Tech Team</span> · Last updated
+    <span class="font-semibold">2 December 2026</span> · Not reviewed by a clinician
+  </p>
+
+  <section class="mx-auto max-w-4xl px-4 sm:px-6 py-6">
+    <div class="rounded-lg border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-900/40 p-5 text-sm">
+      <p class="text-muted dark:text-slate-400">
+        <span class="font-bold text-heading dark:text-slate-200">What this page is:</span> a bibliography with
+        context. It lists the sources behind the site, states what each source can and cannot support, and links to
+        the pages that cite it. It is not a treatment plan, it contains no doses or schedules, and it does not rank
+        options for an individual. The site has no clinical reviewer; the register is maintained editorially, not
+        signed off by a clinician.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-4 sm:px-6 py-6 space-y-4">
+    <h2 class="text-2xl font-bold font-heading">How to read this register</h2>
+    <p class="text-muted dark:text-slate-400">
+      Each record has an ID — R-001 to R-0{String(research.length).padStart(2, '0')} — used in the source lists on
+      individual pages. A page that says “R-007” is pointing here, not asking you to take its word for the finding.
+      The register repeats the authors' own question, the finding in plain language, and the limitations the authors
+      or the review flag. Where a number appears, it is the number published in the source, with the population and
+      time point that go with it.
+    </p>
+    <p class="text-muted dark:text-slate-400">
+      The strength label is an editorial summary of the record's design and consistency, not a probability that a
+      treatment will work for you. <strong class="text-heading dark:text-slate-200">Strong</strong> means a
+      systematic review, guideline or large trial with consistent findings. <strong class="text-heading dark:text-slate-200">Moderate</strong>
+      means good evidence with a meaningful limitation — one setting, an open-label design, or a result that narrows
+      over time. <strong class="text-heading dark:text-slate-200">Limited</strong>,{' '}
+      <strong class="text-heading dark:text-slate-200">Mixed</strong> and{' '}
+      <strong class="text-heading dark:text-slate-200">Insufficient</strong> mean what they say; a record with one of
+      those labels cannot carry a strong recommendation on its own.
+    </p>
+    <p class="text-muted dark:text-slate-400">
+      A citation can be explicit (the page names R-001) or bibliographic (the page lists the same DOI or source URL).
+      Both count in the page lists below. The map is generated from the source files, so it shows where a record is
+      actually used rather than where an editor remembers using it.
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-4 sm:px-6 py-6">
+    <h2 class="text-2xl font-bold font-heading mb-4">The register at a glance</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="border-b border-slate-300 dark:border-slate-600 text-left">
+            <th class="py-2 pr-3 font-bold">ID</th>
+            <th class="py-2 pr-3 font-bold">Record</th>
+            <th class="py-2 pr-3 font-bold">Year</th>
+            <th class="py-2 pr-3 font-bold">Type</th>
+            <th class="py-2 pr-3 font-bold">Strength</th>
+            <th class="py-2 font-bold">Pages</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            research.map((r) => (
+              <tr class="border-b border-slate-200 dark:border-slate-700 align-top">
+                <td class="py-2 pr-3 font-mono text-xs">
+                  <a href={`#${r.data.researchId.toLowerCase()}`} class="text-primary underline decoration-1 underline-offset-2">
+                    {r.data.researchId}
+                  </a>
+                </td>
+                <td class="py-2 pr-3">{r.data.title}</td>
+                <td class="py-2 pr-3">{r.data.year}</td>
+                <td class="py-2 pr-3">{r.data.researchType}</td>
+                <td class="py-2 pr-3">{r.data.evidenceStrength}</td>
+                <td class="py-2">
+                  {pagesFor(r.data.researchId).length === 0 ? (
+                    <span class="text-muted dark:text-slate-500">—</span>
+                  ) : (
+                    <a href={`#${r.data.researchId.toLowerCase()}`} class="text-primary underline decoration-1 underline-offset-2">
+                      {pagesFor(r.data.researchId).length}
+                    </a>
+                  )}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-3 text-xs text-muted dark:text-slate-500">
+      “Pages” counts the site pages whose source lists cite the record. A dash means the record is held for the
+      version history and is not currently cited by a page; the reason is stated in its entry.
+    </p>
+  </section>
+
+  {
+    groups.map((group) => (
+      <section class="mx-auto max-w-4xl px-4 sm:px-6 py-6">
+        <h2 class="text-2xl font-bold font-heading">{group.title}</h2>
+        <p class="mt-2 text-sm text-muted dark:text-slate-400">{group.blurb}</p>
+        <div class="mt-5 space-y-5">
+          {group.ids.map((id) => {
+            const record = byId.get(id);
+            if (!record) return null;
+            const pages = pagesFor(id);
+            const shown = pages.slice(0, 8);
+            const rest = pages.slice(8);
+            return (
+              <article id={id.toLowerCase()} class="card p-6 scroll-mt-24">
+                <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span class="font-mono text-sm font-bold text-secondary">{record.data.researchId}</span>
+                  <h3 class="text-xl font-bold font-heading">{record.data.title}</h3>
+                </div>
+                <p class="mt-1 text-xs text-muted dark:text-slate-500">
+                  {record.data.authors}
+                  {record.data.journal ? ` · ${record.data.journal}` : ''}
+                  {record.data.year ? ` · ${record.data.year}` : ''}
+                  {` · ${record.data.researchType}`}
+                  {` · Evidence strength: ${record.data.evidenceStrength}`}
+                </p>
+                {record.data.mainQuestion && (
+                  <p class="mt-3 text-sm text-muted dark:text-slate-400">
+                    <strong class="text-heading dark:text-slate-200">Question:</strong> {record.data.mainQuestion}
+                  </p>
+                )}
+                <p class="mt-2 text-sm text-muted dark:text-slate-400">
+                  <strong class="text-heading dark:text-slate-200">Found:</strong> {record.data.mainFindings}
+                </p>
+                {record.data.limitations && (
+                  <p class="mt-2 text-sm text-muted dark:text-slate-400">
+                    <strong class="text-heading dark:text-slate-200">Limitations:</strong> {record.data.limitations}
+                  </p>
+                )}
+                {id === 'R-009' && (
+                  <p class="mt-2 text-sm text-muted dark:text-slate-400">
+                    <strong class="text-heading dark:text-slate-200">Version note:</strong> this is the 2021 review.
+                    The <a href="/comparisons/e-cigarettes-vs-nrt/" class="text-primary underline decoration-1 underline-offset-2">e-cigarette comparison</a>
+                    now cites the 2025 living-review update; R-009 stays as the 2021 record rather than being
+                    overwritten.
+                  </p>
+                )}
+                {id === 'R-013' && (
+                  <p class="mt-2 text-sm text-muted dark:text-slate-400">
+                    <strong class="text-heading dark:text-slate-200">Version note:</strong> this is the 2024 update of
+                    the e-cigarette review. The{' '}
+                    <a href="/comparisons/e-cigarettes-vs-nrt/" class="text-primary underline decoration-1 underline-offset-2">
+                      e-cigarette comparison
+                    </a>{' '}
+                    now cites the 2025 living-review update, so this record is kept for the version history rather
+                    than cited as the current figure.
+                  </p>
+                )}
+                <div class="mt-4 border-t border-slate-200 dark:border-slate-700 pt-3">
+                  <p class="text-xs font-bold uppercase tracking-wide text-muted dark:text-slate-500">
+                    {pages.length === 0 ? 'Cited on' : `Cited on ${pages.length} page${pages.length === 1 ? '' : 's'}`}
+                  </p>
+                  {pages.length === 0 ? (
+                    <p class="mt-1 text-sm text-muted dark:text-slate-400">
+                      No current page cites this record. It remains in the register because the version chain matters:
+                      see <a href="#r-009" class="text-primary underline decoration-1 underline-offset-2">R-009</a> and
+                      the e-cigarette comparison.
+                    </p>
+                  ) : (
+                    <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                      {shown.map((p) => (
+                        <li>
+                          <a href={p.url} class="text-primary underline decoration-1 underline-offset-2">
+                            {p.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {rest.length > 0 && (
+                    <details class="mt-2">
+                      <summary class="cursor-pointer text-xs text-muted dark:text-slate-500">
+                        Show the other {rest.length} page{rest.length === 1 ? '' : 's'}
+                      </summary>
+                      <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                        {rest.map((p) => (
+                          <li>
+                            <a href={p.url} class="text-primary underline decoration-1 underline-offset-2">
+                              {p.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                  <p class="mt-3 text-xs">
+                    <a
+                      href={`https://data.smokingcessationhub.com/research/records/${id.toLowerCase()}/`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-primary underline decoration-1 underline-offset-2"
+                    >
+                      Full structured record on the Data Center →
+                    </a>
+                  </p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="mx-auto max-w-4xl px-4 sm:px-6 py-6 space-y-4">
+    <h2 class="text-2xl font-bold font-heading">How the records are used on the site</h2>
+    <p class="text-muted dark:text-slate-400">
+      The four Pillar pages — <a href="/quit-smoking/" class="text-primary underline decoration-1 underline-offset-2">how to quit smoking</a>,
+      <a href="/withdrawal/timeline/" class="text-primary underline decoration-1 underline-offset-2">the withdrawal timeline</a>,
+      <a href="/medications/" class="text-primary underline decoration-1 underline-offset-2">the medications comparison</a> and
+      <a href="/cravings/" class="text-primary underline decoration-1 underline-offset-2">cravings and relapse prevention</a> —
+      carry an “Evidence behind this page” block that names the records they lean on. The method, comparison, population
+      and question pages carry their own source lists, and every record above lists those pages in return.
+    </p>
+    <p class="text-muted dark:text-slate-400">
+      This creates a two-way check. A page cannot cite a record that does not exist, and a record cannot claim a page
+      it does not actually appear on. When a page changes its sources, the map is regenerated; when a record is
+      superseded, the old version stays in the register with a note rather than disappearing. That is why the register
+      contains {research.length} records while some pages cite only three or four.
+    </p>
+    <p class="text-muted dark:text-slate-400">
+      The total across the register is {totalLinks} page-record links. That number is not a quality score. A widely
+      cited guideline can still be wrong for an individual, and a single trial can be the best evidence for a narrow
+      question. The limitations field is the part to read before the finding.
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-4 sm:px-6 py-6 space-y-4">
+    <h2 class="text-2xl font-bold font-heading">What this register does not do</h2>
+    <ul class="list-disc pl-6 space-y-2 text-muted dark:text-slate-400">
+      <li>It does not provide a diagnosis, a prescription, a dose, a tapering schedule or an injection instruction.</li>
+      <li>It does not claim that any product or method is guaranteed to work, or that a trial average predicts an individual outcome.</li>
+      <li>It does not present a guideline recommendation as proof that the underlying evidence is certain; the limitations field records the uncertainty.</li>
+      <li>It does not claim clinical review. No clinician has reviewed these pages, and the site does not describe any page as clinically reviewed.</li>
+      <li>It does not treat a community experience as evidence. Experience records are labelled separately and never enter this register.</li>
+    </ul>
+  </section>
+
+  <Sources sources={pageSources} />
+
+  <CallToAction
+    title="Need the structured data?"
+    subtitle="The Data Center holds the full records with populations, sample sizes, interventions, comparators and verification dates."
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Open the research database',
+        href: 'https://data.smokingcessationhub.com/research/',
+        target: '_blank',
+      },
+    ]}
+  />
+
+  <ReviewStatement updated="2 December 2026" />
+</Layout>

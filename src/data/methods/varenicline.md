@@ -25,7 +25,7 @@
     "href": "/comparisons/varenicline-vs-cytisine-vs-bupropion/",
     "note": "how the three prescription options compare on trial evidence, side effects and access."
   },
-  "sources": "R-002 (Cochrane partial-agonist review); EAGLES trial (Anthenelli 2016); R-013 (WHO 2024 guideline); R-012 (NICE NG209).",
+  "sources": "R-002 (Cochrane partial-agonist review); EAGLES trial (Anthenelli 2016); R-014 (WHO 2024 guideline); R-012 (NICE NG209).",
   "lastReviewed": "October 2026"
 }
 ---

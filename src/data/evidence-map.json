@@ -1,0 +1,1403 @@
+{
+  "generatedFrom": "scripts/evidence-map.mjs",
+  "note": "Generated file. Run node scripts/evidence-map.mjs --write after adding or moving pages that cite research records.",
+  "records": {
+    "R-001": [
+      {
+        "url": "/comparisons/cold-turkey-vs-gradual-reduction/",
+        "label": "Cold Turkey vs Gradual Reduction"
+      },
+      {
+        "url": "/comparisons/combination-nrt-vs-single-form/",
+        "label": "Combination NRT vs Single-Form NRT"
+      },
+      {
+        "url": "/comparisons/nicotine-patch-vs-gum-vs-lozenge/",
+        "label": "Nicotine Patch vs Gum vs Lozenge"
+      },
+      {
+        "url": "/comparisons/nrt-vs-varenicline/",
+        "label": "NRT vs Varenicline for Quitting Smoking"
+      },
+      {
+        "url": "/cravings/",
+        "label": "Cravings, triggers and relapse prevention"
+      },
+      {
+        "url": "/first-72-hours/",
+        "label": "The first 72 hours"
+      },
+      {
+        "url": "/first-month/",
+        "label": "The first month"
+      },
+      {
+        "url": "/medications/",
+        "label": "Quit smoking medications"
+      },
+      {
+        "url": "/medications/nicotine-gum/",
+        "label": "Nicotine Gum"
+      },
+      {
+        "url": "/medications/nicotine-lozenge/",
+        "label": "Nicotine Lozenge"
+      },
+      {
+        "url": "/medications/nicotine-patch/",
+        "label": "Nicotine Patch"
+      },
+      {
+        "url": "/methods/choosing-a-method/",
+        "label": "How to choose a quit method"
+      },
+      {
+        "url": "/populations/abdominal-aortic-aneurysm/",
+        "label": "Smoking and Abdominal Aortic Aneurysm"
+      },
+      {
+        "url": "/populations/copd/",
+        "label": "Quitting Smoking with COPD"
+      },
+      {
+        "url": "/populations/crohns-disease/",
+        "label": "Quitting Smoking with Crohn's Disease"
+      },
+      {
+        "url": "/populations/erectile-dysfunction/",
+        "label": "Smoking and Erectile Dysfunction"
+      },
+      {
+        "url": "/populations/lupus/",
+        "label": "Smoking and Lupus"
+      },
+      {
+        "url": "/populations/multiple-sclerosis/",
+        "label": "Smoking and Multiple Sclerosis"
+      },
+      {
+        "url": "/populations/osteoporosis/",
+        "label": "Smoking and Osteoporosis"
+      },
+      {
+        "url": "/populations/peripheral-arterial-disease/",
+        "label": "Smoking and Peripheral Arterial Disease"
+      },
+      {
+        "url": "/populations/psoriasis/",
+        "label": "Quitting Smoking with Psoriasis"
+      },
+      {
+        "url": "/populations/rheumatoid-arthritis/",
+        "label": "Smoking and Rheumatoid Arthritis"
+      },
+      {
+        "url": "/questions/can-i-smoke-while-using-nrt/",
+        "label": "Can I smoke while using NRT?"
+      },
+      {
+        "url": "/questions/does-nicotine-gum-cause-addiction/",
+        "label": "Does nicotine gum cause addiction?"
+      },
+      {
+        "url": "/questions/does-relapse-mean-im-addicted-forever/",
+        "label": "Does relapse mean I am addicted forever?"
+      },
+      {
+        "url": "/questions/how-long-should-i-use-nrt/",
+        "label": "How long should I use NRT?"
+      },
+      {
+        "url": "/questions/nrt-side-effects/",
+        "label": "What are the side effects of NRT?"
+      },
+      {
+        "url": "/quit-smoking/",
+        "label": "How to quit smoking"
+      },
+      {
+        "url": "/weight-gain/",
+        "label": "Weight gain after quitting"
+      },
+      {
+        "url": "/withdrawal/timeline/",
+        "label": "Nicotine withdrawal timeline"
+      },
+      {
+        "url": "/withdrawal/weight-change/",
+        "label": "Withdrawal: Increased Appetite and Weight Change"
+      }
+    ],
+    "R-002": [
+      {
+        "url": "/cravings/",
+        "label": "Cravings, triggers and relapse prevention"
+      },
+      {
+        "url": "/medications/",
+        "label": "Quit smoking medications"
+      },
+      {
+        "url": "/medications/cytisine/",
+        "label": "Cytisine"
+      },
+      {
+        "url": "/medications/varenicline/",
+        "label": "Varenicline"
+      },
+      {
+        "url": "/methods/choosing-a-method/",
+        "label": "How to choose a quit method"
+      },
+      {
+        "url": "/populations/mental-health-conditions/",
+        "label": "Quitting with Mental Health Conditions"
+      },
+      {
+        "url": "/quit-smoking/",
+        "label": "How to quit smoking"
+      },
+      {
+        "url": "/withdrawal/timeline/",
+        "label": "Nicotine withdrawal timeline"
+      }
+    ],
+    "R-003": [
+      {
+        "url": "/comparisons/varenicline-vs-cytisine-vs-bupropion/",
+        "label": "Varenicline vs Cytisine vs Bupropion"
+      },
+      {
+        "url": "/cravings/",
+        "label": "Cravings, triggers and relapse prevention"
+      },
+      {
+        "url": "/medications/",
+        "label": "Quit smoking medications"
+      },
+      {
+        "url": "/medications/bupropion/",
+        "label": "Bupropion"
+      },
+      {
+        "url": "/populations/mental-health-conditions/",
+        "label": "Quitting with Mental Health Conditions"
+      },
+      {
+        "url": "/quit-smoking/",
+        "label": "How to quit smoking"
+      },
+      {
+        "url": "/withdrawal/timeline/",
+        "label": "Nicotine withdrawal timeline"
+      }
+    ],
+    "R-004": [
+      {
+        "url": "/comparisons/cold-turkey-vs-gradual-reduction/",
+        "label": "Cold Turkey vs Gradual Reduction"
+      },
+      {
+        "url": "/methods/choosing-a-method/",
+        "label": "How to choose a quit method"
+      },
+      {
+        "url": "/quit-smoking/",
+        "label": "How to quit smoking"
+      }
+    ],
+    "R-005": [
+      {
+        "url": "/comparisons/e-cigarettes-vs-nrt/",
+        "label": "E-Cigarettes vs NRT for Quitting Smoking"
+      }
+    ],
+    "R-006": [
+      {
+        "url": "/populations/older-adults/",
+        "label": "Quitting Smoking in Later Life"
+      },
+      {
+        "url": "/questions/is-it-ever-too-late-to-quit/",
+        "label": "Is it ever too late to quit smoking?"
+      }
+    ],
+    "R-007": [
+      {
+        "url": "/cravings/",
+        "label": "Cravings, triggers and relapse prevention"
+      },
+      {
+        "url": "/first-72-hours/",
+        "label": "The first 72 hours"
+      },
+      {
+        "url": "/first-month/",
+        "label": "The first month"
+      },
+      {
+        "url": "/populations/asthma/",
+        "label": "Quitting Smoking with Asthma"
+      },
+      {
+        "url": "/populations/cancer-diagnosis/",
+        "label": "Quitting Smoking After a Cancer Diagnosis"
+      },
+      {
+        "url": "/populations/mental-health-conditions/",
+        "label": "Quitting with Mental Health Conditions"
+      },
+      {
+        "url": "/populations/tuberculosis/",
+        "label": "Quitting Smoking with Tuberculosis"
+      },
+      {
+        "url": "/questions/does-exercise-help-with-cravings/",
+        "label": "Does exercise help with cravings?"
+      },
+      {
+        "url": "/questions/does-withdrawal-cause-fever/",
+        "label": "Can nicotine withdrawal cause a fever?"
+      },
+      {
+        "url": "/questions/first-week-hardest/",
+        "label": "Is the first week really the hardest?"
+      },
+      {
+        "url": "/questions/how-long-does-nicotine-stay-in-your-system/",
+        "label": "How long does nicotine stay in your system?"
+      },
+      {
+        "url": "/questions/how-long-withdrawal-lasts/",
+        "label": "How long does nicotine withdrawal last?"
+      },
+      {
+        "url": "/questions/how-to-restart-after-relapse/",
+        "label": "How do I start again after a relapse?"
+      },
+      {
+        "url": "/questions/is-cold-turkey-dangerous/",
+        "label": "Is quitting cold turkey dangerous?"
+      },
+      {
+        "url": "/questions/lapse-vs-relapse/",
+        "label": "What's the difference between a lapse and a relapse?"
+      },
+      {
+        "url": "/questions/morning-craving-strongest/",
+        "label": "Why is the morning craving the strongest?"
+      },
+      {
+        "url": "/questions/relapse-after-years/",
+        "label": "I relapsed after years smoke-free — what now?"
+      },
+      {
+        "url": "/questions/staying-quit-long-term/",
+        "label": "How do I stay quit for good?"
+      },
+      {
+        "url": "/questions/still-miss-smoking-after-years/",
+        "label": "Why do I still miss smoking years later?"
+      },
+      {
+        "url": "/questions/why-do-i-dream-about-smoking/",
+        "label": "Why do I dream about smoking after quitting?"
+      },
+      {
+        "url": "/questions/why-relapse-after-three-months/",
+        "label": "Why do people relapse after months of success?"
+      },
+      {
+        "url": "/questions/withdrawal-or-something-else/",
+        "label": "How do I know if it is withdrawal or something else?"
+      },
+      {
+        "url": "/quit-smoking/",
+        "label": "How to quit smoking"
+      },
+      {
+        "url": "/weight-gain/",
+        "label": "Weight gain after quitting"
+      },
+      {
+        "url": "/withdrawal/anxiety/",
+        "label": "Withdrawal: Anxiety and Nervousness"
+      },
+      {
+        "url": "/withdrawal/appetite/",
+        "label": "Withdrawal: Increased Appetite and Weight Gain"
+      },
+      {
+        "url": "/withdrawal/concentration/",
+        "label": "Withdrawal: Difficulty Concentrating"
+      },
+      {
+        "url": "/withdrawal/constipation/",
+        "label": "Withdrawal: Constipation"
+      },
+      {
+        "url": "/withdrawal/cravings/",
+        "label": "Withdrawal: Cravings"
+      },
+      {
+        "url": "/withdrawal/dizziness/",
+        "label": "Dizziness After Quitting Smoking"
+      },
+      {
+        "url": "/withdrawal/headache/",
+        "label": "Withdrawal: Headache"
+      },
+      {
+        "url": "/withdrawal/irritability/",
+        "label": "Withdrawal: Irritability and Anger"
+      },
+      {
+        "url": "/withdrawal/mood/",
+        "label": "Withdrawal: Low Mood and Depression"
+      },
+      {
+        "url": "/withdrawal/restlessness/",
+        "label": "Withdrawal: Restlessness"
+      },
+      {
+        "url": "/withdrawal/sleep/",
+        "label": "Withdrawal: Sleep Problems"
+      },
+      {
+        "url": "/withdrawal/timeline/",
+        "label": "Nicotine withdrawal timeline"
+      },
+      {
+        "url": "/withdrawal/weight-change/",
+        "label": "Withdrawal: Increased Appetite and Weight Change"
+      }
+    ],
+    "R-008": [
+      {
+        "url": "/comparisons/",
+        "label": "Methods compared"
+      },
+      {
+        "url": "/comparisons/cold-turkey-vs-gradual-reduction/",
+        "label": "Cold Turkey vs Gradual Reduction"
+      },
+      {
+        "url": "/comparisons/combination-nrt-vs-single-form/",
+        "label": "Combination NRT vs Single-Form NRT"
+      },
+      {
+        "url": "/comparisons/nicotine-patch-vs-gum-vs-lozenge/",
+        "label": "Nicotine Patch vs Gum vs Lozenge"
+      },
+      {
+        "url": "/comparisons/nrt-vs-varenicline/",
+        "label": "NRT vs Varenicline for Quitting Smoking"
+      },
+      {
+        "url": "/comparisons/varenicline-vs-cytisine-vs-bupropion/",
+        "label": "Varenicline vs Cytisine vs Bupropion"
+      },
+      {
+        "url": "/cravings/",
+        "label": "Cravings, triggers and relapse prevention"
+      },
+      {
+        "url": "/medications/",
+        "label": "Quit smoking medications"
+      },
+      {
+        "url": "/methodology/",
+        "label": "Methodology"
+      },
+      {
+        "url": "/methods/",
+        "label": "Quit methods"
+      },
+      {
+        "url": "/methods/choosing-a-method/",
+        "label": "How to choose a quit method"
+      },
+      {
+        "url": "/quit-smoking/",
+        "label": "How to quit smoking"
+      },
+      {
+        "url": "/relapse/",
+        "label": "Relapse and recovery"
+      },
+      {
+        "url": "/withdrawal/timeline/",
+        "label": "Nicotine withdrawal timeline"
+      }
+    ],
+    "R-009": [
+      {
+        "url": "/quit-smoking/",
+        "label": "How to quit smoking"
+      }
+    ],
+    "R-010": [
+      {
+        "url": "/comparisons/cold-turkey-vs-gradual-reduction/",
+        "label": "Cold Turkey vs Gradual Reduction"
+      },
+      {
+        "url": "/comparisons/combination-nrt-vs-single-form/",
+        "label": "Combination NRT vs Single-Form NRT"
+      },
+      {
+        "url": "/comparisons/nicotine-patch-vs-gum-vs-lozenge/",
+        "label": "Nicotine Patch vs Gum vs Lozenge"
+      },
+      {
+        "url": "/cravings/",
+        "label": "Cravings, triggers and relapse prevention"
+      },
+      {
+        "url": "/first-72-hours/",
+        "label": "The first 72 hours"
+      },
+      {
+        "url": "/first-month/",
+        "label": "The first month"
+      },
+      {
+        "url": "/medications/",
+        "label": "Quit smoking medications"
+      },
+      {
+        "url": "/methods/choosing-a-method/",
+        "label": "How to choose a quit method"
+      },
+      {
+        "url": "/populations/abdominal-aortic-aneurysm/",
+        "label": "Smoking and Abdominal Aortic Aneurysm"
+      },
+      {
+        "url": "/populations/asthma/",
+        "label": "Quitting Smoking with Asthma"
+      },
+      {
+        "url": "/populations/cancer-diagnosis/",
+        "label": "Quitting Smoking After a Cancer Diagnosis"
+      },
+      {
+        "url": "/populations/copd/",
+        "label": "Quitting Smoking with COPD"
+      },
+      {
+        "url": "/populations/crohns-disease/",
+        "label": "Quitting Smoking with Crohn's Disease"
+      },
+      {
+        "url": "/populations/diabetes/",
+        "label": "Quitting Smoking with Type 2 Diabetes"
+      },
+      {
+        "url": "/populations/dual-use/",
+        "label": "Quitting When You Smoke and Vape"
+      },
+      {
+        "url": "/populations/erectile-dysfunction/",
+        "label": "Smoking and Erectile Dysfunction"
+      },
+      {
+        "url": "/populations/gum-disease/",
+        "label": "Quitting Smoking with Gum Disease"
+      },
+      {
+        "url": "/populations/kidney-disease/",
+        "label": "Quitting Smoking with Kidney Disease"
+      },
+      {
+        "url": "/populations/lupus/",
+        "label": "Smoking and Lupus"
+      },
+      {
+        "url": "/populations/mental-health-conditions/",
+        "label": "Quitting with Mental Health Conditions"
+      },
+      {
+        "url": "/populations/multiple-sclerosis/",
+        "label": "Smoking and Multiple Sclerosis"
+      },
+      {
+        "url": "/populations/older-adults/",
+        "label": "Quitting Smoking in Later Life"
+      },
+      {
+        "url": "/populations/osteoporosis/",
+        "label": "Smoking and Osteoporosis"
+      },
+      {
+        "url": "/populations/peripheral-arterial-disease/",
+        "label": "Smoking and Peripheral Arterial Disease"
+      },
+      {
+        "url": "/populations/pregnancy/",
+        "label": "Quitting While Pregnant"
+      },
+      {
+        "url": "/populations/psoriasis/",
+        "label": "Quitting Smoking with Psoriasis"
+      },
+      {
+        "url": "/populations/surgery/",
+        "label": "Quitting Smoking Before Surgery"
+      },
+      {
+        "url": "/populations/tuberculosis/",
+        "label": "Quitting Smoking with Tuberculosis"
+      },
+      {
+        "url": "/questions/does-a-few-puffs-break-my-quit/",
+        "label": "I took a few puffs. Does my quit start over?"
+      },
+      {
+        "url": "/questions/does-my-smell-and-taste-recover/",
+        "label": "When do taste and smell recover after quitting?"
+      },
+      {
+        "url": "/questions/does-nicotine-gum-cause-addiction/",
+        "label": "Does nicotine gum cause addiction?"
+      },
+      {
+        "url": "/questions/does-quitting-aging-skin-reverse/",
+        "label": "Does quitting reverse smoking-related skin aging?"
+      },
+      {
+        "url": "/questions/does-relapse-mean-im-addicted-forever/",
+        "label": "Does relapse mean I am addicted forever?"
+      },
+      {
+        "url": "/questions/first-week-hardest/",
+        "label": "Is the first week really the hardest?"
+      },
+      {
+        "url": "/questions/five-year-quit-milestones/",
+        "label": "What health milestones come at 5 years smoke-free?"
+      },
+      {
+        "url": "/questions/heart-risk-after-quitting/",
+        "label": "heart-risk-after-quitting"
+      },
+      {
+        "url": "/questions/how-does-smoking-affect-fertility/",
+        "label": "How does smoking affect fertility?"
+      },
+      {
+        "url": "/questions/how-long-does-nicotine-stay-in-your-system/",
+        "label": "How long does nicotine stay in your system?"
+      },
+      {
+        "url": "/questions/how-long-withdrawal-lasts/",
+        "label": "How long does nicotine withdrawal last?"
+      },
+      {
+        "url": "/questions/how-many-attempts/",
+        "label": "How many quit attempts does it take on average?"
+      },
+      {
+        "url": "/questions/how-much-money-does-quitting-save/",
+        "label": "How much money does quitting save?"
+      },
+      {
+        "url": "/questions/how-to-restart-after-relapse/",
+        "label": "How do I start again after a relapse?"
+      },
+      {
+        "url": "/questions/is-cold-turkey-dangerous/",
+        "label": "Is quitting cold turkey dangerous?"
+      },
+      {
+        "url": "/questions/is-it-ever-too-late-to-quit/",
+        "label": "Is it ever too late to quit smoking?"
+      },
+      {
+        "url": "/questions/quitting-and-dating-smoker/",
+        "label": "How do I quit smoking when my partner smokes?"
+      },
+      {
+        "url": "/questions/relapse-after-years/",
+        "label": "I relapsed after years smoke-free — what now?"
+      },
+      {
+        "url": "/questions/staying-quit-long-term/",
+        "label": "How do I stay quit for good?"
+      },
+      {
+        "url": "/questions/still-miss-smoking-after-years/",
+        "label": "Why do I still miss smoking years later?"
+      },
+      {
+        "url": "/questions/why-relapse-after-three-months/",
+        "label": "Why do people relapse after months of success?"
+      },
+      {
+        "url": "/questions/withdrawal-or-something-else/",
+        "label": "How do I know if it is withdrawal or something else?"
+      },
+      {
+        "url": "/quit-smoking/",
+        "label": "How to quit smoking"
+      },
+      {
+        "url": "/weight-gain/",
+        "label": "Weight gain after quitting"
+      },
+      {
+        "url": "/withdrawal/anxiety/",
+        "label": "Withdrawal: Anxiety and Nervousness"
+      },
+      {
+        "url": "/withdrawal/cough/",
+        "label": "Withdrawal: Cough and Throat Clearing"
+      },
+      {
+        "url": "/withdrawal/fatigue/",
+        "label": "Withdrawal: Fatigue and Low Energy"
+      },
+      {
+        "url": "/withdrawal/timeline/",
+        "label": "Nicotine withdrawal timeline"
+      }
+    ],
+    "R-011": [
+      {
+        "url": "/comparisons/cold-turkey-vs-gradual-reduction/",
+        "label": "Cold Turkey vs Gradual Reduction"
+      },
+      {
+        "url": "/comparisons/nicotine-patch-vs-gum-vs-lozenge/",
+        "label": "Nicotine Patch vs Gum vs Lozenge"
+      },
+      {
+        "url": "/cravings/",
+        "label": "Cravings, triggers and relapse prevention"
+      },
+      {
+        "url": "/medications/",
+        "label": "Quit smoking medications"
+      },
+      {
+        "url": "/populations/asthma/",
+        "label": "Quitting Smoking with Asthma"
+      },
+      {
+        "url": "/populations/kidney-disease/",
+        "label": "Quitting Smoking with Kidney Disease"
+      },
+      {
+        "url": "/populations/pregnancy/",
+        "label": "Quitting While Pregnant"
+      },
+      {
+        "url": "/populations/tuberculosis/",
+        "label": "Quitting Smoking with Tuberculosis"
+      },
+      {
+        "url": "/questions/does-my-smell-and-taste-recover/",
+        "label": "When do taste and smell recover after quitting?"
+      },
+      {
+        "url": "/questions/does-quitting-aging-skin-reverse/",
+        "label": "Does quitting reverse smoking-related skin aging?"
+      },
+      {
+        "url": "/questions/does-withdrawal-cause-fever/",
+        "label": "Can nicotine withdrawal cause a fever?"
+      },
+      {
+        "url": "/questions/five-year-quit-milestones/",
+        "label": "What health milestones come at 5 years smoke-free?"
+      },
+      {
+        "url": "/questions/heart-risk-after-quitting/",
+        "label": "heart-risk-after-quitting"
+      },
+      {
+        "url": "/questions/how-does-smoking-affect-fertility/",
+        "label": "How does smoking affect fertility?"
+      },
+      {
+        "url": "/questions/how-much-money-does-quitting-save/",
+        "label": "How much money does quitting save?"
+      },
+      {
+        "url": "/questions/is-it-ever-too-late-to-quit/",
+        "label": "Is it ever too late to quit smoking?"
+      },
+      {
+        "url": "/questions/relapse-after-years/",
+        "label": "I relapsed after years smoke-free — what now?"
+      },
+      {
+        "url": "/questions/secondhand-smoke-family/",
+        "label": "How does secondhand smoke affect my family?"
+      },
+      {
+        "url": "/questions/staying-quit-long-term/",
+        "label": "How do I stay quit for good?"
+      },
+      {
+        "url": "/questions/withdrawal-or-something-else/",
+        "label": "How do I know if it is withdrawal or something else?"
+      },
+      {
+        "url": "/quit-smoking/",
+        "label": "How to quit smoking"
+      },
+      {
+        "url": "/timeline/",
+        "label": "Quit timeline"
+      },
+      {
+        "url": "/withdrawal/",
+        "label": "Nicotine withdrawal"
+      },
+      {
+        "url": "/withdrawal/timeline/",
+        "label": "Nicotine withdrawal timeline"
+      }
+    ],
+    "R-012": [
+      {
+        "url": "/comparisons/",
+        "label": "Methods compared"
+      },
+      {
+        "url": "/comparisons/cold-turkey-vs-gradual-reduction/",
+        "label": "Cold Turkey vs Gradual Reduction"
+      },
+      {
+        "url": "/comparisons/combination-nrt-vs-single-form/",
+        "label": "Combination NRT vs Single-Form NRT"
+      },
+      {
+        "url": "/comparisons/e-cigarettes-vs-nrt/",
+        "label": "E-Cigarettes vs NRT for Quitting Smoking"
+      },
+      {
+        "url": "/comparisons/nicotine-patch-vs-gum-vs-lozenge/",
+        "label": "Nicotine Patch vs Gum vs Lozenge"
+      },
+      {
+        "url": "/comparisons/nrt-vs-varenicline/",
+        "label": "NRT vs Varenicline for Quitting Smoking"
+      },
+      {
+        "url": "/comparisons/varenicline-vs-cytisine-vs-bupropion/",
+        "label": "Varenicline vs Cytisine vs Bupropion"
+      },
+      {
+        "url": "/cravings/",
+        "label": "Cravings, triggers and relapse prevention"
+      },
+      {
+        "url": "/first-72-hours/",
+        "label": "The first 72 hours"
+      },
+      {
+        "url": "/first-month/",
+        "label": "The first month"
+      },
+      {
+        "url": "/medications/",
+        "label": "Quit smoking medications"
+      },
+      {
+        "url": "/medications/bupropion/",
+        "label": "Bupropion"
+      },
+      {
+        "url": "/medications/nicotine-patch/",
+        "label": "Nicotine Patch"
+      },
+      {
+        "url": "/medications/varenicline/",
+        "label": "Varenicline"
+      },
+      {
+        "url": "/methods/",
+        "label": "Quit methods"
+      },
+      {
+        "url": "/methods/choosing-a-method/",
+        "label": "How to choose a quit method"
+      },
+      {
+        "url": "/populations/abdominal-aortic-aneurysm/",
+        "label": "Smoking and Abdominal Aortic Aneurysm"
+      },
+      {
+        "url": "/populations/adhd/",
+        "label": "Quitting Smoking with ADHD"
+      },
+      {
+        "url": "/populations/asthma/",
+        "label": "Quitting Smoking with Asthma"
+      },
+      {
+        "url": "/populations/cancer-diagnosis/",
+        "label": "Quitting Smoking After a Cancer Diagnosis"
+      },
+      {
+        "url": "/populations/copd/",
+        "label": "Quitting Smoking with COPD"
+      },
+      {
+        "url": "/populations/crohns-disease/",
+        "label": "Quitting Smoking with Crohn's Disease"
+      },
+      {
+        "url": "/populations/diabetes/",
+        "label": "Quitting Smoking with Type 2 Diabetes"
+      },
+      {
+        "url": "/populations/dual-use/",
+        "label": "Quitting When You Smoke and Vape"
+      },
+      {
+        "url": "/populations/erectile-dysfunction/",
+        "label": "Smoking and Erectile Dysfunction"
+      },
+      {
+        "url": "/populations/gum-disease/",
+        "label": "Quitting Smoking with Gum Disease"
+      },
+      {
+        "url": "/populations/kidney-disease/",
+        "label": "Quitting Smoking with Kidney Disease"
+      },
+      {
+        "url": "/populations/lupus/",
+        "label": "Smoking and Lupus"
+      },
+      {
+        "url": "/populations/mental-health-conditions/",
+        "label": "Quitting with Mental Health Conditions"
+      },
+      {
+        "url": "/populations/multiple-sclerosis/",
+        "label": "Smoking and Multiple Sclerosis"
+      },
+      {
+        "url": "/populations/older-adults/",
+        "label": "Quitting Smoking in Later Life"
+      },
+      {
+        "url": "/populations/osteoporosis/",
+        "label": "Smoking and Osteoporosis"
+      },
+      {
+        "url": "/populations/peripheral-arterial-disease/",
+        "label": "Smoking and Peripheral Arterial Disease"
+      },
+      {
+        "url": "/populations/pregnancy/",
+        "label": "Quitting While Pregnant"
+      },
+      {
+        "url": "/populations/psoriasis/",
+        "label": "Quitting Smoking with Psoriasis"
+      },
+      {
+        "url": "/populations/rheumatoid-arthritis/",
+        "label": "Smoking and Rheumatoid Arthritis"
+      },
+      {
+        "url": "/populations/surgery/",
+        "label": "Quitting Smoking Before Surgery"
+      },
+      {
+        "url": "/populations/tuberculosis/",
+        "label": "Quitting Smoking with Tuberculosis"
+      },
+      {
+        "url": "/questions/can-i-smoke-while-using-nrt/",
+        "label": "Can I smoke while using NRT?"
+      },
+      {
+        "url": "/questions/do-i-need-a-doctor-to-quit-smoking/",
+        "label": "Do I need to see a doctor to quit smoking?"
+      },
+      {
+        "url": "/questions/does-a-few-puffs-break-my-quit/",
+        "label": "I took a few puffs. Does my quit start over?"
+      },
+      {
+        "url": "/questions/does-exercise-help-with-cravings/",
+        "label": "Does exercise help with cravings?"
+      },
+      {
+        "url": "/questions/does-my-smell-and-taste-recover/",
+        "label": "When do taste and smell recover after quitting?"
+      },
+      {
+        "url": "/questions/does-nicotine-gum-cause-addiction/",
+        "label": "Does nicotine gum cause addiction?"
+      },
+      {
+        "url": "/questions/does-relapse-mean-im-addicted-forever/",
+        "label": "Does relapse mean I am addicted forever?"
+      },
+      {
+        "url": "/questions/does-withdrawal-cause-fever/",
+        "label": "Can nicotine withdrawal cause a fever?"
+      },
+      {
+        "url": "/questions/first-week-hardest/",
+        "label": "Is the first week really the hardest?"
+      },
+      {
+        "url": "/questions/heart-risk-after-quitting/",
+        "label": "heart-risk-after-quitting"
+      },
+      {
+        "url": "/questions/how-do-i-choose-a-quit-date/",
+        "label": "How do I choose a quit date?"
+      },
+      {
+        "url": "/questions/how-does-smoking-affect-fertility/",
+        "label": "How does smoking affect fertility?"
+      },
+      {
+        "url": "/questions/how-long-should-i-use-nrt/",
+        "label": "How long should I use NRT?"
+      },
+      {
+        "url": "/questions/how-long-withdrawal-lasts/",
+        "label": "How long does nicotine withdrawal last?"
+      },
+      {
+        "url": "/questions/how-many-attempts/",
+        "label": "How many quit attempts does it take on average?"
+      },
+      {
+        "url": "/questions/how-much-money-does-quitting-save/",
+        "label": "How much money does quitting save?"
+      },
+      {
+        "url": "/questions/how-to-quit-vaping/",
+        "label": "How do I quit vaping?"
+      },
+      {
+        "url": "/questions/how-to-restart-after-relapse/",
+        "label": "How do I start again after a relapse?"
+      },
+      {
+        "url": "/questions/how-to-say-no-to-a-cigarette/",
+        "label": "how-to-say-no-to-a-cigarette"
+      },
+      {
+        "url": "/questions/is-cold-turkey-dangerous/",
+        "label": "Is quitting cold turkey dangerous?"
+      },
+      {
+        "url": "/questions/lapse-vs-relapse/",
+        "label": "What's the difference between a lapse and a relapse?"
+      },
+      {
+        "url": "/questions/morning-craving-strongest/",
+        "label": "Why is the morning craving the strongest?"
+      },
+      {
+        "url": "/questions/nrt-side-effects/",
+        "label": "What are the side effects of NRT?"
+      },
+      {
+        "url": "/questions/quitting-and-dating-smoker/",
+        "label": "How do I quit smoking when my partner smokes?"
+      },
+      {
+        "url": "/questions/relapse-after-years/",
+        "label": "I relapsed after years smoke-free — what now?"
+      },
+      {
+        "url": "/questions/seasonal-holiday-quitting/",
+        "label": "Is it harder to quit smoking during holidays and festivals?"
+      },
+      {
+        "url": "/questions/secondhand-smoke-family/",
+        "label": "How does secondhand smoke affect my family?"
+      },
+      {
+        "url": "/questions/should-i-tell-people-im-quitting/",
+        "label": "Should I tell people I am quitting?"
+      },
+      {
+        "url": "/questions/should-i-throw-away-my-cigarettes/",
+        "label": "Should I throw away my cigarettes before I quit?"
+      },
+      {
+        "url": "/questions/staying-quit-long-term/",
+        "label": "How do I stay quit for good?"
+      },
+      {
+        "url": "/questions/still-miss-smoking-after-years/",
+        "label": "Why do I still miss smoking years later?"
+      },
+      {
+        "url": "/questions/what-if-im-not-ready-to-quit/",
+        "label": "What if I am not ready to quit?"
+      },
+      {
+        "url": "/questions/what-is-the-fagerstrom-test/",
+        "label": "What is the Fagerström test for nicotine dependence?"
+      },
+      {
+        "url": "/questions/why-do-i-dream-about-smoking/",
+        "label": "Why do I dream about smoking after quitting?"
+      },
+      {
+        "url": "/questions/why-relapse-after-three-months/",
+        "label": "Why do people relapse after months of success?"
+      },
+      {
+        "url": "/questions/withdrawal-or-something-else/",
+        "label": "How do I know if it is withdrawal or something else?"
+      },
+      {
+        "url": "/quit-smoking/",
+        "label": "How to quit smoking"
+      },
+      {
+        "url": "/relapse/",
+        "label": "Relapse and recovery"
+      },
+      {
+        "url": "/weight-gain/",
+        "label": "Weight gain after quitting"
+      },
+      {
+        "url": "/withdrawal/timeline/",
+        "label": "Nicotine withdrawal timeline"
+      }
+    ],
+    "R-013": [],
+    "R-014": [
+      {
+        "url": "/comparisons/cold-turkey-vs-gradual-reduction/",
+        "label": "Cold Turkey vs Gradual Reduction"
+      },
+      {
+        "url": "/comparisons/combination-nrt-vs-single-form/",
+        "label": "Combination NRT vs Single-Form NRT"
+      },
+      {
+        "url": "/comparisons/e-cigarettes-vs-nrt/",
+        "label": "E-Cigarettes vs NRT for Quitting Smoking"
+      },
+      {
+        "url": "/comparisons/nicotine-patch-vs-gum-vs-lozenge/",
+        "label": "Nicotine Patch vs Gum vs Lozenge"
+      },
+      {
+        "url": "/comparisons/nrt-vs-varenicline/",
+        "label": "NRT vs Varenicline for Quitting Smoking"
+      },
+      {
+        "url": "/comparisons/varenicline-vs-cytisine-vs-bupropion/",
+        "label": "Varenicline vs Cytisine vs Bupropion"
+      },
+      {
+        "url": "/cravings/",
+        "label": "Cravings, triggers and relapse prevention"
+      },
+      {
+        "url": "/first-72-hours/",
+        "label": "The first 72 hours"
+      },
+      {
+        "url": "/first-month/",
+        "label": "The first month"
+      },
+      {
+        "url": "/medications/",
+        "label": "Quit smoking medications"
+      },
+      {
+        "url": "/medications/bupropion/",
+        "label": "Bupropion"
+      },
+      {
+        "url": "/medications/cytisine/",
+        "label": "Cytisine"
+      },
+      {
+        "url": "/medications/nicotine-gum/",
+        "label": "Nicotine Gum"
+      },
+      {
+        "url": "/medications/nicotine-lozenge/",
+        "label": "Nicotine Lozenge"
+      },
+      {
+        "url": "/medications/nicotine-patch/",
+        "label": "Nicotine Patch"
+      },
+      {
+        "url": "/medications/varenicline/",
+        "label": "Varenicline"
+      },
+      {
+        "url": "/methods/choosing-a-method/",
+        "label": "How to choose a quit method"
+      },
+      {
+        "url": "/populations/abdominal-aortic-aneurysm/",
+        "label": "Smoking and Abdominal Aortic Aneurysm"
+      },
+      {
+        "url": "/populations/adhd/",
+        "label": "Quitting Smoking with ADHD"
+      },
+      {
+        "url": "/populations/asthma/",
+        "label": "Quitting Smoking with Asthma"
+      },
+      {
+        "url": "/populations/cancer-diagnosis/",
+        "label": "Quitting Smoking After a Cancer Diagnosis"
+      },
+      {
+        "url": "/populations/copd/",
+        "label": "Quitting Smoking with COPD"
+      },
+      {
+        "url": "/populations/crohns-disease/",
+        "label": "Quitting Smoking with Crohn's Disease"
+      },
+      {
+        "url": "/populations/diabetes/",
+        "label": "Quitting Smoking with Type 2 Diabetes"
+      },
+      {
+        "url": "/populations/dual-use/",
+        "label": "Quitting When You Smoke and Vape"
+      },
+      {
+        "url": "/populations/erectile-dysfunction/",
+        "label": "Smoking and Erectile Dysfunction"
+      },
+      {
+        "url": "/populations/kidney-disease/",
+        "label": "Quitting Smoking with Kidney Disease"
+      },
+      {
+        "url": "/populations/lupus/",
+        "label": "Smoking and Lupus"
+      },
+      {
+        "url": "/populations/mental-health-conditions/",
+        "label": "Quitting with Mental Health Conditions"
+      },
+      {
+        "url": "/populations/multiple-sclerosis/",
+        "label": "Smoking and Multiple Sclerosis"
+      },
+      {
+        "url": "/populations/older-adults/",
+        "label": "Quitting Smoking in Later Life"
+      },
+      {
+        "url": "/populations/osteoporosis/",
+        "label": "Smoking and Osteoporosis"
+      },
+      {
+        "url": "/populations/peripheral-arterial-disease/",
+        "label": "Smoking and Peripheral Arterial Disease"
+      },
+      {
+        "url": "/populations/pregnancy/",
+        "label": "Quitting While Pregnant"
+      },
+      {
+        "url": "/populations/psoriasis/",
+        "label": "Quitting Smoking with Psoriasis"
+      },
+      {
+        "url": "/populations/rheumatoid-arthritis/",
+        "label": "Smoking and Rheumatoid Arthritis"
+      },
+      {
+        "url": "/populations/surgery/",
+        "label": "Quitting Smoking Before Surgery"
+      },
+      {
+        "url": "/populations/tuberculosis/",
+        "label": "Quitting Smoking with Tuberculosis"
+      },
+      {
+        "url": "/questions/can-i-smoke-while-using-nrt/",
+        "label": "Can I smoke while using NRT?"
+      },
+      {
+        "url": "/questions/do-i-need-a-doctor-to-quit-smoking/",
+        "label": "Do I need to see a doctor to quit smoking?"
+      },
+      {
+        "url": "/questions/does-a-few-puffs-break-my-quit/",
+        "label": "I took a few puffs. Does my quit start over?"
+      },
+      {
+        "url": "/questions/does-nicotine-gum-cause-addiction/",
+        "label": "Does nicotine gum cause addiction?"
+      },
+      {
+        "url": "/questions/does-relapse-mean-im-addicted-forever/",
+        "label": "Does relapse mean I am addicted forever?"
+      },
+      {
+        "url": "/questions/first-week-hardest/",
+        "label": "Is the first week really the hardest?"
+      },
+      {
+        "url": "/questions/five-year-quit-milestones/",
+        "label": "What health milestones come at 5 years smoke-free?"
+      },
+      {
+        "url": "/questions/heart-risk-after-quitting/",
+        "label": "heart-risk-after-quitting"
+      },
+      {
+        "url": "/questions/how-do-i-choose-a-quit-date/",
+        "label": "How do I choose a quit date?"
+      },
+      {
+        "url": "/questions/how-long-does-nicotine-stay-in-your-system/",
+        "label": "How long does nicotine stay in your system?"
+      },
+      {
+        "url": "/questions/how-long-should-i-use-nrt/",
+        "label": "How long should I use NRT?"
+      },
+      {
+        "url": "/questions/how-long-withdrawal-lasts/",
+        "label": "How long does nicotine withdrawal last?"
+      },
+      {
+        "url": "/questions/how-many-attempts/",
+        "label": "How many quit attempts does it take on average?"
+      },
+      {
+        "url": "/questions/how-much-money-does-quitting-save/",
+        "label": "How much money does quitting save?"
+      },
+      {
+        "url": "/questions/how-to-quit-vaping/",
+        "label": "How do I quit vaping?"
+      },
+      {
+        "url": "/questions/how-to-restart-after-relapse/",
+        "label": "How do I start again after a relapse?"
+      },
+      {
+        "url": "/questions/how-to-say-no-to-a-cigarette/",
+        "label": "how-to-say-no-to-a-cigarette"
+      },
+      {
+        "url": "/questions/is-cold-turkey-dangerous/",
+        "label": "Is quitting cold turkey dangerous?"
+      },
+      {
+        "url": "/questions/lapse-vs-relapse/",
+        "label": "What's the difference between a lapse and a relapse?"
+      },
+      {
+        "url": "/questions/morning-craving-strongest/",
+        "label": "Why is the morning craving the strongest?"
+      },
+      {
+        "url": "/questions/nrt-side-effects/",
+        "label": "What are the side effects of NRT?"
+      },
+      {
+        "url": "/questions/quitting-and-dating-smoker/",
+        "label": "How do I quit smoking when my partner smokes?"
+      },
+      {
+        "url": "/questions/relapse-after-years/",
+        "label": "I relapsed after years smoke-free — what now?"
+      },
+      {
+        "url": "/questions/seasonal-holiday-quitting/",
+        "label": "Is it harder to quit smoking during holidays and festivals?"
+      },
+      {
+        "url": "/questions/should-i-tell-people-im-quitting/",
+        "label": "Should I tell people I am quitting?"
+      },
+      {
+        "url": "/questions/should-i-throw-away-my-cigarettes/",
+        "label": "Should I throw away my cigarettes before I quit?"
+      },
+      {
+        "url": "/questions/staying-quit-long-term/",
+        "label": "How do I stay quit for good?"
+      },
+      {
+        "url": "/questions/still-miss-smoking-after-years/",
+        "label": "Why do I still miss smoking years later?"
+      },
+      {
+        "url": "/questions/what-if-im-not-ready-to-quit/",
+        "label": "What if I am not ready to quit?"
+      },
+      {
+        "url": "/questions/what-is-the-fagerstrom-test/",
+        "label": "What is the Fagerström test for nicotine dependence?"
+      },
+      {
+        "url": "/questions/why-relapse-after-three-months/",
+        "label": "Why do people relapse after months of success?"
+      },
+      {
+        "url": "/quit-smoking/",
+        "label": "How to quit smoking"
+      },
+      {
+        "url": "/weight-gain/",
+        "label": "Weight gain after quitting"
+      },
+      {
+        "url": "/withdrawal/timeline/",
+        "label": "Nicotine withdrawal timeline"
+      }
+    ],
+    "R-015": [
+      {
+        "url": "/comparisons/nrt-vs-varenicline/",
+        "label": "NRT vs Varenicline for Quitting Smoking"
+      },
+      {
+        "url": "/comparisons/varenicline-vs-cytisine-vs-bupropion/",
+        "label": "Varenicline vs Cytisine vs Bupropion"
+      },
+      {
+        "url": "/medications/",
+        "label": "Quit smoking medications"
+      }
+    ],
+    "R-016": [
+      {
+        "url": "/comparisons/varenicline-vs-cytisine-vs-bupropion/",
+        "label": "Varenicline vs Cytisine vs Bupropion"
+      },
+      {
+        "url": "/medications/",
+        "label": "Quit smoking medications"
+      }
+    ],
+    "R-017": [
+      {
+        "url": "/comparisons/varenicline-vs-cytisine-vs-bupropion/",
+        "label": "Varenicline vs Cytisine vs Bupropion"
+      },
+      {
+        "url": "/medications/",
+        "label": "Quit smoking medications"
+      }
+    ]
+  }
+}

@@ -25,7 +25,7 @@
     "href": "/comparisons/varenicline-vs-cytisine-vs-bupropion/",
     "note": "how the three prescription options compare on trial evidence, side effects and access."
   },
-  "sources": "R-002 (Cochrane partial-agonist review, cytisine subgroup); R-013 (WHO 2024 guideline).",
+  "sources": "R-002 (Cochrane partial-agonist review, cytisine subgroup); R-014 (WHO 2024 guideline).",
   "lastReviewed": "October 2026"
 }
 ---

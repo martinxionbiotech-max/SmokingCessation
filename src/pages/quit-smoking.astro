@@ -1,6 +1,7 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Sources from '~/components/common/Sources.astro';
+import EvidenceBehind from '~/components/common/EvidenceBehind.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
 import ReviewStatement from '~/components/common/ReviewStatement.astro';
@@ -834,6 +835,8 @@ const tableCell = 'py-3 pr-4 align-top';
       </div>
     </div>
   </nav>
+
+  <EvidenceBehind ids={['R-004', 'R-007', 'R-008', 'R-010', 'R-014']} />
 
   <Sources sources={pageSources} />
   <CallToAction

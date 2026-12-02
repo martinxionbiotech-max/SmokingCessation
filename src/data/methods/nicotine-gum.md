@@ -24,7 +24,7 @@
     "label": "Nicotine patch vs gum vs lozenge",
     "href": "/comparisons/nicotine-patch-vs-gum-vs-lozenge/"
   },
-  "sources": "R-001 (Cochrane NRT review); R-013 (WHO 2024 guideline).",
+  "sources": "R-001 (Cochrane NRT review); R-014 (WHO 2024 guideline).",
   "lastReviewed": "October 2026"
 }
 ---
