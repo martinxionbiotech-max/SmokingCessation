@@ -5,9 +5,11 @@ import Sources from '~/components/common/Sources.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import ReviewStatement from '~/components/common/ReviewStatement.astro';
+import EvidenceBehind from '~/components/common/EvidenceBehind.astro';
 import { SITE } from 'astrowind:config';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import { seoDescription, seoTitle } from '~/utils/seo';
+import { evidenceIdsFor } from '~/utils/evidence';
 import { authorRef, dateFields, organizationRef, siteUrl } from '~/utils/schema';
 
 export async function getStaticPaths() {
@@ -170,6 +172,7 @@ const pageSources = c.sourceLinks?.length
     </div>
   </section>
 
+  <EvidenceBehind ids={evidenceIdsFor(Astro.url.pathname)} />
   <ReviewStatement updated={c.lastReviewed} />
   <Sources sources={pageSources} />
   <CallToAction

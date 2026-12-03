@@ -202,6 +202,14 @@
         "label": "How to choose a quit method"
       },
       {
+        "url": "/methods/cold-turkey/",
+        "label": "Cold Turkey: Quitting Abruptly"
+      },
+      {
+        "url": "/methods/gradual-reduction/",
+        "label": "Gradual Reduction Before Quitting"
+      },
+      {
         "url": "/quit-smoking/",
         "label": "How to quit smoking"
       }
@@ -1398,6 +1406,559 @@
         "url": "/medications/",
         "label": "Quit smoking medications"
       }
+    ]
+  },
+  "pages": {
+    "/comparisons/cold-turkey-vs-gradual-reduction/": [
+      "R-001",
+      "R-004",
+      "R-008",
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-014"
+    ],
+    "/comparisons/combination-nrt-vs-single-form/": [
+      "R-001",
+      "R-008",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/comparisons/nicotine-patch-vs-gum-vs-lozenge/": [
+      "R-001",
+      "R-008",
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-014"
+    ],
+    "/comparisons/nrt-vs-varenicline/": [
+      "R-001",
+      "R-008",
+      "R-012",
+      "R-014",
+      "R-015"
+    ],
+    "/cravings/": [
+      "R-001",
+      "R-002",
+      "R-003",
+      "R-007",
+      "R-008",
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-014"
+    ],
+    "/first-72-hours/": [
+      "R-001",
+      "R-007",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/first-month/": [
+      "R-001",
+      "R-007",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/medications/": [
+      "R-001",
+      "R-002",
+      "R-003",
+      "R-008",
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-014",
+      "R-015",
+      "R-016",
+      "R-017"
+    ],
+    "/medications/nicotine-gum/": [
+      "R-001",
+      "R-014"
+    ],
+    "/medications/nicotine-lozenge/": [
+      "R-001",
+      "R-014"
+    ],
+    "/medications/nicotine-patch/": [
+      "R-001",
+      "R-012",
+      "R-014"
+    ],
+    "/methods/choosing-a-method/": [
+      "R-001",
+      "R-002",
+      "R-004",
+      "R-008",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/populations/abdominal-aortic-aneurysm/": [
+      "R-001",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/populations/copd/": [
+      "R-001",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/populations/crohns-disease/": [
+      "R-001",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/populations/erectile-dysfunction/": [
+      "R-001",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/populations/lupus/": [
+      "R-001",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/populations/multiple-sclerosis/": [
+      "R-001",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/populations/osteoporosis/": [
+      "R-001",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/populations/peripheral-arterial-disease/": [
+      "R-001",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/populations/psoriasis/": [
+      "R-001",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/populations/rheumatoid-arthritis/": [
+      "R-001",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/can-i-smoke-while-using-nrt/": [
+      "R-001",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/does-nicotine-gum-cause-addiction/": [
+      "R-001",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/does-relapse-mean-im-addicted-forever/": [
+      "R-001",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/how-long-should-i-use-nrt/": [
+      "R-001",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/nrt-side-effects/": [
+      "R-001",
+      "R-012",
+      "R-014"
+    ],
+    "/quit-smoking/": [
+      "R-001",
+      "R-002",
+      "R-003",
+      "R-004",
+      "R-007",
+      "R-008",
+      "R-009",
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-014"
+    ],
+    "/weight-gain/": [
+      "R-001",
+      "R-007",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/withdrawal/timeline/": [
+      "R-001",
+      "R-002",
+      "R-003",
+      "R-007",
+      "R-008",
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-014"
+    ],
+    "/withdrawal/weight-change/": [
+      "R-001",
+      "R-007"
+    ],
+    "/medications/cytisine/": [
+      "R-002",
+      "R-014"
+    ],
+    "/medications/varenicline/": [
+      "R-002",
+      "R-012",
+      "R-014"
+    ],
+    "/populations/mental-health-conditions/": [
+      "R-002",
+      "R-003",
+      "R-007",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/comparisons/varenicline-vs-cytisine-vs-bupropion/": [
+      "R-003",
+      "R-008",
+      "R-012",
+      "R-014",
+      "R-015",
+      "R-016",
+      "R-017"
+    ],
+    "/medications/bupropion/": [
+      "R-003",
+      "R-012",
+      "R-014"
+    ],
+    "/methods/cold-turkey/": [
+      "R-004"
+    ],
+    "/methods/gradual-reduction/": [
+      "R-004"
+    ],
+    "/comparisons/e-cigarettes-vs-nrt/": [
+      "R-005",
+      "R-012",
+      "R-014"
+    ],
+    "/populations/older-adults/": [
+      "R-006",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/is-it-ever-too-late-to-quit/": [
+      "R-006",
+      "R-010",
+      "R-011"
+    ],
+    "/populations/asthma/": [
+      "R-007",
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-014"
+    ],
+    "/populations/cancer-diagnosis/": [
+      "R-007",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/populations/tuberculosis/": [
+      "R-007",
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/does-exercise-help-with-cravings/": [
+      "R-007",
+      "R-012"
+    ],
+    "/questions/does-withdrawal-cause-fever/": [
+      "R-007",
+      "R-011",
+      "R-012"
+    ],
+    "/questions/first-week-hardest/": [
+      "R-007",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/how-long-does-nicotine-stay-in-your-system/": [
+      "R-007",
+      "R-010",
+      "R-014"
+    ],
+    "/questions/how-long-withdrawal-lasts/": [
+      "R-007",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/how-to-restart-after-relapse/": [
+      "R-007",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/is-cold-turkey-dangerous/": [
+      "R-007",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/lapse-vs-relapse/": [
+      "R-007",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/morning-craving-strongest/": [
+      "R-007",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/relapse-after-years/": [
+      "R-007",
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/staying-quit-long-term/": [
+      "R-007",
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/still-miss-smoking-after-years/": [
+      "R-007",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/why-do-i-dream-about-smoking/": [
+      "R-007",
+      "R-012"
+    ],
+    "/questions/why-relapse-after-three-months/": [
+      "R-007",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/withdrawal-or-something-else/": [
+      "R-007",
+      "R-010",
+      "R-011",
+      "R-012"
+    ],
+    "/withdrawal/anxiety/": [
+      "R-007",
+      "R-010"
+    ],
+    "/withdrawal/appetite/": [
+      "R-007"
+    ],
+    "/withdrawal/concentration/": [
+      "R-007"
+    ],
+    "/withdrawal/constipation/": [
+      "R-007"
+    ],
+    "/withdrawal/cravings/": [
+      "R-007"
+    ],
+    "/withdrawal/dizziness/": [
+      "R-007"
+    ],
+    "/withdrawal/headache/": [
+      "R-007"
+    ],
+    "/withdrawal/irritability/": [
+      "R-007"
+    ],
+    "/withdrawal/mood/": [
+      "R-007"
+    ],
+    "/withdrawal/restlessness/": [
+      "R-007"
+    ],
+    "/withdrawal/sleep/": [
+      "R-007"
+    ],
+    "/comparisons/": [
+      "R-008",
+      "R-012"
+    ],
+    "/methodology/": [
+      "R-008"
+    ],
+    "/methods/": [
+      "R-008",
+      "R-012"
+    ],
+    "/relapse/": [
+      "R-008",
+      "R-012"
+    ],
+    "/populations/diabetes/": [
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/populations/dual-use/": [
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/populations/gum-disease/": [
+      "R-010",
+      "R-012"
+    ],
+    "/populations/kidney-disease/": [
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-014"
+    ],
+    "/populations/pregnancy/": [
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-014"
+    ],
+    "/populations/surgery/": [
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/does-a-few-puffs-break-my-quit/": [
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/does-my-smell-and-taste-recover/": [
+      "R-010",
+      "R-011",
+      "R-012"
+    ],
+    "/questions/does-quitting-aging-skin-reverse/": [
+      "R-010",
+      "R-011"
+    ],
+    "/questions/five-year-quit-milestones/": [
+      "R-010",
+      "R-011",
+      "R-014"
+    ],
+    "/questions/heart-risk-after-quitting/": [
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/how-does-smoking-affect-fertility/": [
+      "R-010",
+      "R-011",
+      "R-012"
+    ],
+    "/questions/how-many-attempts/": [
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/how-much-money-does-quitting-save/": [
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-014"
+    ],
+    "/questions/quitting-and-dating-smoker/": [
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
+    "/withdrawal/cough/": [
+      "R-010"
+    ],
+    "/withdrawal/fatigue/": [
+      "R-010"
+    ],
+    "/questions/secondhand-smoke-family/": [
+      "R-011",
+      "R-012"
+    ],
+    "/timeline/": [
+      "R-011"
+    ],
+    "/withdrawal/": [
+      "R-011"
+    ],
+    "/populations/adhd/": [
+      "R-012",
+      "R-014"
+    ],
+    "/questions/do-i-need-a-doctor-to-quit-smoking/": [
+      "R-012",
+      "R-014"
+    ],
+    "/questions/how-do-i-choose-a-quit-date/": [
+      "R-012",
+      "R-014"
+    ],
+    "/questions/how-to-quit-vaping/": [
+      "R-012",
+      "R-014"
+    ],
+    "/questions/how-to-say-no-to-a-cigarette/": [
+      "R-012",
+      "R-014"
+    ],
+    "/questions/seasonal-holiday-quitting/": [
+      "R-012",
+      "R-014"
+    ],
+    "/questions/should-i-tell-people-im-quitting/": [
+      "R-012",
+      "R-014"
+    ],
+    "/questions/should-i-throw-away-my-cigarettes/": [
+      "R-012",
+      "R-014"
+    ],
+    "/questions/what-if-im-not-ready-to-quit/": [
+      "R-012",
+      "R-014"
+    ],
+    "/questions/what-is-the-fagerstrom-test/": [
+      "R-012",
+      "R-014"
     ]
   }
 }

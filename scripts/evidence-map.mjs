@@ -6,6 +6,10 @@
  * (R-001) or the record's DOI / source URL. The map is generated rather than
  * hand-maintained so a new page cannot silently disappear from /evidence/.
  *
+ * The output carries both directions:
+ *   records: R-001 -> [pages]   (used by /evidence/)
+ *   pages:   /route/ -> [R-001] (used by the EvidenceBehind block in templates)
+ *
  * Usage:
  *   node scripts/evidence-map.mjs --write   # regenerate src/data/evidence-map.json
  *   node scripts/evidence-map.mjs --check   # exit 1 if the file is stale
@@ -161,10 +165,24 @@ for (const id of Object.keys(map)) {
     .sort((a, b) => a.url.localeCompare(b.url));
 }
 
+// Invert the map so a template can ask "which records does this route cite?"
+// without scanning the whole register at render time.
+const pages = {};
+for (const [id, list] of Object.entries(map)) {
+  for (const p of list) {
+    pages[p.url] = pages[p.url] ?? [];
+    pages[p.url].push(id);
+  }
+}
+for (const url of Object.keys(pages)) {
+  pages[url].sort((a, b) => a.localeCompare(b));
+}
+
 const payload = {
   generatedFrom: 'scripts/evidence-map.mjs',
   note: 'Generated file. Run node scripts/evidence-map.mjs --write after adding or moving pages that cite research records.',
   records: map,
+  pages,
 };
 
 const next = JSON.stringify(payload, null, 2) + '\n';
@@ -179,5 +197,7 @@ if (process.argv.includes('--check')) {
 } else {
   fs.writeFileSync(outFile, next);
   const total = Object.values(map).reduce((n, pages) => n + pages.length, 0);
-  console.log(`Wrote ${path.relative(root, outFile)} — ${records.length} records, ${total} page links.`);
+  console.log(
+    `Wrote ${path.relative(root, outFile)} — ${records.length} records, ${Object.keys(pages).length} pages, ${total} page-record links.`
+  );
 }

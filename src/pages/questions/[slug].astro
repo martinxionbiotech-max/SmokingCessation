@@ -7,7 +7,9 @@ import StructuredData from '~/components/common/StructuredData.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import { SITE } from 'astrowind:config';
 import ReviewStatement from '~/components/common/ReviewStatement.astro';
+import EvidenceBehind from '~/components/common/EvidenceBehind.astro';
 import { seoDescription, seoTitle } from '~/utils/seo';
+import { evidenceIdsFor } from '~/utils/evidence';
 import { authorRef, organizationRef, siteUrl } from '~/utils/schema';
 
 export async function getStaticPaths() {
@@ -145,5 +147,6 @@ const faqSchema = {
     ]}
   />
 
+  <EvidenceBehind ids={evidenceIdsFor(Astro.url.pathname)} />
   <ReviewStatement updated={d.lastReviewed} />
 </Layout>

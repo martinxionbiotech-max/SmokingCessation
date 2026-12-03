@@ -8,6 +8,7 @@
   "howItWorks": "The idea is to weaken the habit and lower nicotine intake before full cessation. Some people use a fixed schedule (e.g. one less cigarette every 2–3 days).",
   "evidence": "A 2016 Cochrane review found that people randomized to abrupt quitting were more likely to succeed than those randomized to gradual reduction, though gradual reduction still helped some people quit and remains a reasonable option for those who prefer it.",
   "evidenceStrength": "Moderate",
+  "sources": "Cochrane review CD010332 — reduction versus abrupt cessation (R-004).",
   "relatedComparison": {
     "label": "Cold turkey vs gradual reduction",
     "href": "/comparisons/cold-turkey-vs-gradual-reduction/"

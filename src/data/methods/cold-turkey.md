@@ -8,6 +8,7 @@
   "howItWorks": "Nicotine clears from the body within days and withdrawal symptoms peak in the first week. Success depends mainly on coping with cravings and changing routines without pharmacological support.",
   "evidence": "A 2016 Cochrane review found that abrupt quitting was more successful than gradual reduction in randomized comparisons. Most ex-smokers in population surveys report having quit without medication or professional help.",
   "evidenceStrength": "Moderate",
+  "sources": "Cochrane review CD010332 — reduction versus abrupt cessation (R-004).",
   "relatedComparison": {
     "label": "Cold turkey vs gradual reduction",
     "href": "/comparisons/cold-turkey-vs-gradual-reduction/"

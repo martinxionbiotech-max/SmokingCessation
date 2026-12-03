@@ -4,9 +4,11 @@ import Layout from '~/layouts/PageLayout.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import ReviewStatement from '~/components/common/ReviewStatement.astro';
+import EvidenceBehind from '~/components/common/EvidenceBehind.astro';
 
 import { SITE } from 'astrowind:config';
 import { seoDescription, seoTitle } from '~/utils/seo';
+import { evidenceIdsFor } from '~/utils/evidence';
 import { authorRef, dateFields, organizationRef, siteUrl } from '~/utils/schema';
 
 export async function getStaticPaths() {
@@ -71,6 +73,17 @@ const metadata = {
       <p class="text-sm">
         Evidence strength: <span class="font-bold text-primary">{d.evidenceStrength}</span>
       </p>
+      {
+        d.sources && (
+          <p class="text-xs text-muted dark:text-slate-500 mt-2">
+            Source: {d.sources} Read the full record in our{' '}
+            <a href="/evidence/" class="text-primary underline decoration-1 underline-offset-2">
+              evidence base
+            </a>
+            .
+          </p>
+        )
+      }
     </div>
 
     <div>
@@ -123,5 +136,6 @@ const metadata = {
     }
   </section>
 
+  <EvidenceBehind ids={evidenceIdsFor(Astro.url.pathname)} />
   <ReviewStatement updated={d.lastReviewed} />
 </Layout>
