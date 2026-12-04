@@ -15,6 +15,7 @@ export const headerData = {
         { text: 'Quit Smoking Medications', href: getPermalink('/medications') },
         { text: 'Special Situations', href: getPermalink('/populations') },
         { text: 'Quit Timeline', href: getPermalink('/timeline') },
+        { text: 'Quit Plan Builder', href: getPermalink('/quit-plan') },
         { text: 'Quit Tools', href: getPermalink('/tools') },
       ],
     },

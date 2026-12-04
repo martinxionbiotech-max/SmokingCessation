@@ -1,0 +1,890 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Sources from '~/components/common/Sources.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import ReviewStatement from '~/components/common/ReviewStatement.astro';
+import { SITE } from 'astrowind:config';
+import { authorRef, dateFields, organizationRef, siteUrl } from '~/utils/schema';
+import { seoDescription, seoTitle } from '~/utils/seo';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const site = siteUrl(SITE.site);
+const reviewed = '5 December 2026';
+
+const metadata = {
+  title: seoTitle('Build a Printable Quit Plan | Quit Smoking Hub'),
+  description: seoDescription(
+    'Build a free printable quit plan: set a quit date, choose a method, map your triggers and support, then print a one-page plan for the first 72 hours.'
+  ),
+};
+
+const pageSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Build a Printable Quit Plan',
+    name: 'Build a Printable Quit Plan',
+    description:
+      'A free, private quit-plan builder: set a quit date, choose a method, map triggers and support, and print a one-page plan for the first 72 hours and the first month.',
+    url: `${site}/quit-plan/`,
+    mainEntityOfPage: `${site}/quit-plan/`,
+    isPartOf: { '@id': `${site}/#website` },
+    author: authorRef(SITE.site),
+    publisher: organizationRef(SITE.site),
+    ...dateFields(undefined, '2026-12-05'),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'MedicalWebPage',
+    headline: 'Build a Printable Quit Plan',
+    name: 'Build a Printable Quit Plan',
+    description:
+      'A planning tool that organizes a quit date, method, triggers, support contacts and review points into a printable plan. General education, not medical advice.',
+    url: `${site}/quit-plan/`,
+    mainEntityOfPage: `${site}/quit-plan/`,
+    isPartOf: { '@id': `${site}/#website` },
+    author: authorRef(SITE.site),
+    publisher: organizationRef(SITE.site),
+    about: { '@type': 'Thing', name: 'Smoking cessation planning' },
+    audience: { '@type': 'Audience', audienceType: 'Adults preparing to stop smoking' },
+    ...dateFields(undefined, '2026-12-05'),
+  },
+];
+
+const pageSources = [
+  {
+    label: 'WHO — Clinical treatment guideline for tobacco cessation in adults (2024)',
+    url: 'https://www.who.int/publications/i/item/9789240096431',
+  },
+  {
+    label: 'USPSTF — Tobacco smoking cessation in adults, including pregnant persons (2021)',
+    url: 'https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/tobacco-use-in-adults-and-pregnant-women-counseling-and-interventions',
+  },
+  {
+    label: 'NICE NG209 — Tobacco: preventing uptake, promoting quitting and treating dependence',
+    url: 'https://www.nice.org.uk/guidance/ng209',
+  },
+  {
+    label: 'Cochrane — Nicotine replacement therapy for smoking cessation (R-001)',
+    url: 'https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD000146.pub4/full',
+  },
+  {
+    label: 'Hughes JR (2007) — Effects of abstinence from tobacco: valid symptoms and time course (R-007)',
+    url: 'https://academic.oup.com/ntr/article/9/3/315/1071235',
+  },
+  {
+    label: 'NHS — Quit smoking',
+    url: 'https://www.nhs.uk/live-well/quit-smoking/',
+  },
+];
+
+const inline = 'text-primary underline decoration-1 underline-offset-2';
+const inputClass =
+  'w-full rounded-md border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-heading dark:text-slate-200 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
+const labelClass = 'block text-sm font-semibold text-heading dark:text-slate-200 mb-1';
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={pageSchema} />
+  <Breadcrumbs
+    bar
+    items={[
+      { text: 'Home', href: '/' },
+      { text: 'Quit Tools', href: '/tools/' },
+      { text: 'Quit plan builder' },
+    ]}
+  />
+
+  <div id="quit-plan-page">
+    <section class="relative mx-auto max-w-4xl px-4 sm:px-6 pt-8 md:pt-12 pb-4 print-hide">
+      <p class="text-base font-bold tracking-wide uppercase text-secondary mb-2 text-center">Quit Plan Builder</p>
+      <h1 class="text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading text-heading text-center">
+        Build a quit plan you can print
+      </h1>
+      <p class="mt-4 max-w-3xl mx-auto text-lg text-muted text-center">
+        Set a date, choose a method, name your triggers and the person you can call. The page turns those answers into
+        a one-page plan for the first 72 hours and the first month.
+      </p>
+    </section>
+    <p
+      class="mx-auto max-w-4xl px-4 sm:px-6 pb-2 text-xs text-muted dark:text-slate-400 print-hide"
+    >
+      Maintained by <span class="font-semibold">SmokingCessationHub Tech Team</span> · Last updated
+      <span class="font-semibold">{reviewed}</span> · Not reviewed by a clinician
+    </p>
+
+    <section class="mx-auto max-w-4xl px-4 sm:px-6 py-6 print-hide">
+      <div
+        class="rounded-lg border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-900/40 p-5 text-sm"
+      >
+        <p class="text-muted dark:text-slate-400">
+          <span class="font-bold text-heading dark:text-slate-200">What this tool is:</span> a private planning aid that
+          organizes decisions the public guidance already recommends — a quit date, a support route, a medication
+          conversation if you want one, and a plan for triggers. It is general education, not a personal treatment plan.
+          It contains no doses, no tapering schedules and no injection instructions. Nothing you type is sent to a
+          server; the answers stay in this browser.
+        </p>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-4xl px-4 sm:px-6 pb-10 print-hide" aria-labelledby="builder-heading">
+      <h2 id="builder-heading" class="text-2xl font-bold font-heading mb-2">Fill in the plan</h2>
+      <p class="text-sm text-muted dark:text-slate-400 mb-6">
+        Only the quit date is needed to print something useful. Everything else makes the plan more specific. You can
+        change any answer later; nothing is submitted.
+      </p>
+
+      <form id="quit-plan-form" class="space-y-6" novalidate>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label class={labelClass} for="qp-date">Quit date</label>
+            <input class={inputClass} type="date" id="qp-date" name="quitDate" />
+            <p class="mt-1 text-xs text-muted dark:text-slate-400">A specific day in the next one to two weeks.</p>
+          </div>
+          <div>
+            <label class={labelClass} for="qp-cigarettes">Cigarettes a day now (optional)</label>
+            <input
+              class={inputClass}
+              type="number"
+              id="qp-cigarettes"
+              name="cigarettes"
+              min="0"
+              max="100"
+              step="1"
+              inputmode="numeric"
+              placeholder="e.g. 15"
+            />
+            <p class="mt-1 text-xs text-muted dark:text-slate-400">Used only as a baseline line on the plan.</p>
+          </div>
+        </div>
+
+        <div>
+          <label class={labelClass} for="qp-method">Main method or support route</label>
+          <select class={inputClass} id="qp-method" name="method">
+            <option value="undecided">Not decided yet</option>
+            <option value="cold-turkey">Cold turkey (stop on one day)</option>
+            <option value="gradual-reduction">Gradual reduction, with a fixed final day</option>
+            <option value="nrt">Nicotine replacement therapy (patch, gum or lozenge)</option>
+            <option value="prescription">Prescription medicine (varenicline, bupropion or cytisine)</option>
+            <option value="behavioural">Behavioural support or counselling</option>
+            <option value="combination">Medication plus behavioural support</option>
+          </select>
+          <p class="mt-1 text-xs text-muted dark:text-slate-400">
+            The plan adds one preparation note for the route you choose. It does not recommend a medicine or a dose.
+          </p>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label class={labelClass} for="qp-support-name">Support contact (name)</label>
+            <input class={inputClass} type="text" id="qp-support-name" name="supportName" autocomplete="off" />
+          </div>
+          <div>
+            <label class={labelClass} for="qp-support-phone">Support contact (phone or message)</label>
+            <input class={inputClass} type="text" id="qp-support-phone" name="supportPhone" autocomplete="off" />
+          </div>
+        </div>
+
+        <div>
+          <label class={labelClass} for="qp-reasons">Why I am quitting (one or two lines)</label>
+          <textarea class={inputClass} id="qp-reasons" name="reasons" rows="2" placeholder="The reason you want to be able to read on day two."></textarea>
+        </div>
+
+        <fieldset>
+          <legend class={labelClass}>My strongest triggers (tick all that apply)</legend>
+          <div class="grid gap-2 sm:grid-cols-2 mt-2">
+            {
+              [
+                ['coffee', 'Morning coffee or tea'],
+                ['meals', 'After meals'],
+                ['driving', 'Driving or commuting'],
+                ['work', 'Work breaks and deadlines'],
+                ['alcohol', 'Alcohol and social situations'],
+                ['stress', 'Stress or conflict'],
+                ['boredom', 'Boredom and waiting'],
+                ['phone', 'Phone, scrolling or TV'],
+                ['evening', 'The evening routine'],
+                ['other', 'Something else'],
+              ].map(([value, label]) => (
+                <label class="flex items-start gap-2 text-sm text-muted dark:text-slate-400">
+                  <input
+                    type="checkbox"
+                    class="mt-0.5 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+                    data-trigger={value}
+                    value={value}
+                  />
+                  <span>{label}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button type="button" id="qp-print" class="btn btn-primary">Print or save as PDF</button>
+          <button type="button" id="qp-clear" class="btn btn-secondary">Clear saved answers</button>
+          <p id="qp-status" class="text-xs text-muted dark:text-slate-400" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="mx-auto max-w-4xl px-4 sm:px-6 pb-10" aria-labelledby="plan-heading">
+      <div class="flex items-baseline justify-between gap-4 mb-3 print-hide">
+        <h2 id="plan-heading" class="text-2xl font-bold font-heading">Your plan</h2>
+        <p class="text-xs text-muted dark:text-slate-400">Updates as you type. Print preview shows only this sheet.</p>
+      </div>
+
+      <div
+        id="plan-sheet"
+        class="rounded-xl border-2 border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-950 p-6 md:p-8 text-sm text-default"
+      >
+        <header class="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-gray-300 dark:border-slate-600 pb-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-secondary">Quit Smoking Hub</p>
+            <h2 class="text-2xl font-bold font-heading text-heading">My quit plan</h2>
+          </div>
+          <p class="text-xs text-muted dark:text-slate-400">Generated <span id="plan-generated">—</span></p>
+        </header>
+
+        <div class="grid gap-6 sm:grid-cols-2 mt-5">
+          <section>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-secondary mb-2">1. The decision</h3>
+            <dl class="space-y-1.5">
+              <div>
+                <dt class="text-xs text-muted dark:text-slate-400">Quit date</dt>
+                <dd class="font-bold text-heading text-base" id="plan-date">Not set yet</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-muted dark:text-slate-400">Method or support route</dt>
+                <dd class="font-semibold text-heading" id="plan-method">Not decided yet</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-muted dark:text-slate-400">Baseline</dt>
+                <dd class="text-muted dark:text-slate-400" id="plan-baseline">Not recorded</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-secondary mb-2">2. Why I am quitting</h3>
+            <p class="text-muted dark:text-slate-400 whitespace-pre-line" id="plan-reasons">
+              Write the reason you want to read on a hard day.
+            </p>
+          </section>
+        </div>
+
+        <section class="mt-5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-secondary mb-2">3. Who I can call</h3>
+          <div class="grid gap-2 sm:grid-cols-2">
+            <p class="text-muted dark:text-slate-400">
+              <span class="font-semibold text-heading">Support contact:</span>
+              <span id="plan-support-name">Not added yet</span>
+            </p>
+            <p class="text-muted dark:text-slate-400">
+              <span class="font-semibold text-heading">Phone or message:</span>
+              <span id="plan-support-phone">Not added yet</span>
+            </p>
+          </div>
+          <p class="mt-1.5 text-xs text-muted dark:text-slate-400">
+            Free quitline (US): 1-800-QUIT-NOW. UK: NHS stop-smoking services. Elsewhere: search for the national
+            quitline. A clinician or pharmacist can answer medication questions.
+          </p>
+        </section>
+
+        <section class="mt-5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-secondary mb-2">4. The first 72 hours</h3>
+          <ul class="list-disc list-inside space-y-1 text-muted dark:text-slate-400">
+            <li><strong class="text-heading">The night before:</strong> remove cigarettes, lighters and ashtrays; tell one person the date.</li>
+            <li><strong class="text-heading">Day one:</strong> eat breakfast, keep water nearby, and break the old wake-coffee-cigarette chain in more than one place.</li>
+            <li><strong class="text-heading">When a craving hits:</strong> use the ten-minute playbook below. Cravings rise and fall; they are not instructions.</li>
+            <li><strong class="text-heading">Sleep:</strong> expect it to be disturbed for a few nights. Avoid late caffeine and do not use alcohol to get to sleep.</li>
+            <li><strong class="text-heading">Day three:</strong> review what worked and what nearly did not. Adjust one thing, not everything.</li>
+          </ul>
+        </section>
+
+        <section class="mt-5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-secondary mb-2">5. The ten-minute craving playbook</h3>
+          <ol class="list-decimal list-inside space-y-1 text-muted dark:text-slate-400">
+            <li>Stop and name it: “This is a craving, not an instruction.”</li>
+            <li>Delay for ten minutes. Urges usually peak and pass rather than climbing forever.</li>
+            <li>Change scene: stand up, walk to another room, step outside without the cigarettes.</li>
+            <li>Drink water and breathe slowly — longer out-breaths than in-breaths.</li>
+            <li>Use one of your if-then lines from the trigger table.</li>
+            <li>If it still has not passed, call your support contact rather than negotiating with the cigarette.</li>
+          </ol>
+        </section>
+
+        <section class="mt-5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-secondary mb-2">6. My triggers and replacements</h3>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-gray-300 dark:border-slate-600">
+                <th class="py-1.5 pr-3 font-bold text-heading">Trigger</th>
+                <th class="py-1.5 font-bold text-heading">Instead, I will…</th>
+              </tr>
+            </thead>
+            <tbody id="plan-trigger-rows">
+              <tr>
+                <td class="py-1.5 pr-3 text-muted dark:text-slate-400" colspan="2">
+                  Tick your triggers above to fill this table.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="mt-5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-secondary mb-2">7. Method note</h3>
+          <p class="text-muted dark:text-slate-400" id="plan-method-note">
+            Choose a method above to add its preparation note. This plan never includes doses, tapering schedules or
+            injection instructions.
+          </p>
+        </section>
+
+        <section class="mt-5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-secondary mb-2">8. When to get medical help</h3>
+          <p class="text-muted dark:text-slate-400">
+            Do not wait for the plan if you have chest pain or pressure, severe breathlessness, fainting, coughing
+            blood, or thoughts of harming yourself. Contact urgent medical care. For persistent or worrying symptoms —
+            including low mood that is getting worse — speak to a clinician.
+          </p>
+        </section>
+
+        <section class="mt-5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-secondary mb-2">9. Review points</h3>
+          <div class="grid gap-2 sm:grid-cols-3 text-muted dark:text-slate-400">
+            <p><span class="font-semibold text-heading">Day 3:</span> <span id="plan-review-3">—</span></p>
+            <p><span class="font-semibold text-heading">Week 1:</span> <span id="plan-review-7">—</span></p>
+            <p><span class="font-semibold text-heading">Week 4:</span> <span id="plan-review-28">—</span></p>
+          </div>
+          <p class="mt-1.5 text-xs text-muted dark:text-slate-400">
+            At each point, ask: what worked, what nearly failed, and what one thing will I change?
+          </p>
+        </section>
+
+        <footer class="mt-6 border-t border-gray-300 dark:border-slate-600 pt-3 text-xs text-muted dark:text-slate-400">
+          Not reviewed by a clinician. General educational information, not medical advice, diagnosis or treatment.
+          Sources: WHO 2024; USPSTF 2021; NICE NG209; Cochrane NRT review (CD000146). Full source list:
+          smokingcessationhub.com/quit-plan/
+        </footer>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-4xl px-4 sm:px-6 py-8 print-hide">
+      <div class="space-y-10">
+        <div>
+          <h2 class="text-2xl font-bold font-heading mb-4">Why write a quit plan at all</h2>
+          <p class="text-muted dark:text-slate-400">
+            A quit attempt rarely fails because the person did not want it enough. It fails at a specific moment — the
+            first coffee without a cigarette, the drive home, the argument, the third evening — when the decision has
+            to compete with a cue that arrives faster than reasoning does. A written plan does not remove the cue. It
+            puts a prepared response where the cue used to find an empty space.
+          </p>
+          <p class="mt-3 text-muted dark:text-slate-400">
+            The public guidance is consistent about what that response should contain. The
+            <a href="https://www.who.int/publications/i/item/9789240096431" class={inline} target="_blank" rel="noopener noreferrer">WHO 2024 guideline</a>
+            recommends behavioural support and, where appropriate, pharmacotherapy. The
+            <a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/tobacco-use-in-adults-and-pregnant-women-counseling-and-interventions" class={inline} target="_blank" rel="noopener noreferrer">USPSTF 2021 recommendation</a>
+            gives behavioural interventions and pharmacotherapy a grade A for non-pregnant adults, and
+            <a href="https://www.nice.org.uk/guidance/ng209" class={inline} target="_blank" rel="noopener noreferrer">NICE NG209</a>
+            combines the two rather than treating them as alternatives. The plan is a way to organize that support, not
+            a substitute for it.
+          </p>
+          <p class="mt-3 text-muted dark:text-slate-400">
+            One honest limitation: a written plan has not been tested as a standalone treatment in the way that
+            medication or counselling has. The evidence supports the components — a quit date, behavioural support,
+            medication where suitable, and planning for high-risk situations — far more than it supports the piece of
+            paper itself. Use the sheet to carry the components, not as proof that the work is done.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold font-heading mb-4">What the builder asks for, and why</h2>
+          <p class="text-muted dark:text-slate-400">
+            Each field maps to a decision that the guidance says should be made before the quit date, not during the
+            first craving.
+          </p>
+          <ul class="mt-3 list-disc list-inside space-y-3 text-muted dark:text-slate-400">
+            <li>
+              <strong class="text-heading">A date.</strong> A specific day converts an intention into a deadline. The
+              <a href="/questions/how-do-i-choose-a-quit-date/" class={inline}>quit-date guide</a> suggests about one
+              to two weeks of preparation: long enough to arrange support, short enough that the date does not drift.
+            </li>
+            <li>
+              <strong class="text-heading">A method.</strong> The
+              <a href="/methods/choosing-a-method/" class={inline}>method guide</a> separates what the evidence can
+              distinguish from what it cannot. The builder only records your choice and adds a preparation note; it
+              does not rank the options or recommend a medicine.
+            </li>
+            <li>
+              <strong class="text-heading">A support contact.</strong> “I will use support” is not a plan. A name, a
+              number and a service are. The
+              <a href="/methods/quitlines/" class={inline}>quitline page</a> explains what a call involves.
+            </li>
+            <li>
+              <strong class="text-heading">Triggers.</strong> The
+              <a href="/cravings/" class={inline}>cravings guide</a> divides urges into withdrawal, cue-triggered and
+              routine urges. Naming the situation lets you write an if-then line for it instead of relying on willpower
+              in the moment.
+            </li>
+            <li>
+              <strong class="text-heading">Review points.</strong> Day three, week one and week four are natural
+              checkpoints. The <a href="/first-72-hours/" class={inline}>first-72-hours guide</a> covers the peak, and
+              the <a href="/first-month/" class={inline}>first-month guide</a> covers the weeks after it.
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold font-heading mb-4">What the printed sheet contains</h2>
+          <p class="text-muted dark:text-slate-400">
+            The plan is deliberately short enough to stay on one or two pages. It carries the quit date, the method
+            note, the reason you wrote down, the support contact, a first-72-hours checklist, the ten-minute craving
+            playbook, a trigger-and-replacement table, the medication caveat, the red-flag list and the three review
+            dates. It does not carry a cigarette diary, a score or a prediction of success.
+          </p>
+          <p class="mt-3 text-muted dark:text-slate-400">
+            The withdrawal content comes from the same source the rest of the site uses:
+            <a href="https://academic.oup.com/ntr/article/9/3/315/1071235" class={inline} target="_blank" rel="noopener noreferrer">Hughes 2007</a>
+            describes the characteristic symptoms and the two-to-four-week time course. The plan compresses that into
+            the few lines you will actually read on day two. The
+            <a href="/withdrawal/timeline/" class={inline}>withdrawal timeline</a> has the full symptom-by-symptom
+            detail.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold font-heading mb-4">Medication: what this tool will not do</h2>
+          <p class="text-muted dark:text-slate-400">
+            The builder lets you record that you are using NRT or a prescription medicine, and it prints a reminder to
+            follow the product label and the instructions from the clinician or pharmacist who supplied it. It does not
+            calculate a dose, recommend a product, write a tapering schedule or tell you to start, stop or combine a
+            medicine. Those decisions depend on your history, other medicines and country-specific licensing, and they
+            belong in a consultation.
+          </p>
+          <p class="mt-3 text-muted dark:text-slate-400">
+            If you have not chosen a medication route, the
+            <a href="/medications/" class={inline}>medications section</a> explains the classes at the level the
+            evidence supports, and the
+            <a href="/questions/do-i-need-a-doctor-to-quit-smoking/" class={inline}>question guide</a>
+            explains when a clinician adds value. Bringing the printed plan to that conversation is more useful than
+            bringing a vague intention.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold font-heading mb-4">Privacy, printing and sharing</h2>
+          <p class="text-muted dark:text-slate-400">
+            The form runs entirely in your browser. Answers are saved in this browser's local storage so the page can
+            restore them; they are not sent to this site, not added to a database and not attached to an account. The
+            “Clear saved answers” button removes them. Printing uses the browser's own print dialogue, so “save as PDF”
+            works without an account or an app. If you print at a library or a shared computer, clear the answers
+            afterwards.
+          </p>
+          <p class="mt-3 text-muted dark:text-slate-400">
+            The sheet is designed to be shown to a support person, a stop-smoking service or a clinician. It contains
+            only what you type. Do not add information you would not want someone else to read if the paper is left on
+            a desk.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold font-heading mb-4">If the plan does not survive the week</h2>
+          <p class="text-muted dark:text-slate-400">
+            A plan is not a contract, and a slip is not a verdict. If you smoke, the useful question is what the plan
+            missed: a trigger that was not on the list, a support call that was never made, a medication that was
+            stopped without advice, or a week that was simply too heavy. Change one variable and restart. The
+            <a href="/relapse/" class={inline}>relapse section</a> covers the difference between a lapse and a return
+            to smoking, and the
+            <a href="/questions/how-to-restart-after-relapse/" class={inline}>restart guide</a> walks through the next
+            attempt.
+          </p>
+          <p class="mt-3 text-muted dark:text-slate-400">
+            If the plan keeps failing at the same point, that is information, not evidence that quitting is impossible.
+            A previous attempt that ended in smoking is not a verdict on the next one. The next plan should change the
+            support or the method, not the goal.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold font-heading mb-4">Bottom line</h2>
+          <p class="text-muted dark:text-slate-400">
+            Fill in the date, choose one support route, write three if-then lines and print the sheet. The plan is not
+            the treatment; it is the thing that reminds you what the treatment is when the craving arrives. Keep it
+            where you will see it on day two, and take it to your next appointment if medication is part of the
+            conversation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <nav aria-label="Related guides" class="mx-auto max-w-4xl px-4 sm:px-6 pb-4 print-hide">
+      <div class="rounded-lg border border-gray-200 dark:border-slate-700 p-6">
+        <p class="text-xl font-bold font-heading mb-4">Related guides</p>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <a href="/first-72-hours/" class="rounded-lg border border-gray-200 dark:border-slate-700 p-4 no-underline hover:-translate-y-1 transition duration-200">
+            <h3 class="font-bold font-heading text-heading mb-1">The first 72 hours</h3>
+            <p class="text-sm text-muted dark:text-slate-400">The hour-by-hour shape of the withdrawal peak and how to get through it.</p>
+          </a>
+          <a href="/first-month/" class="rounded-lg border border-gray-200 dark:border-slate-700 p-4 no-underline hover:-translate-y-1 transition duration-200">
+            <h3 class="font-bold font-heading text-heading mb-1">The first month</h3>
+            <p class="text-sm text-muted dark:text-slate-400">Week by week: sleep, mood, appetite, cravings and the review points after day three.</p>
+          </a>
+          <a href="/cravings/" class="rounded-lg border border-gray-200 dark:border-slate-700 p-4 no-underline hover:-translate-y-1 transition duration-200">
+            <h3 class="font-bold font-heading text-heading mb-1">Cravings and triggers</h3>
+            <p class="text-sm text-muted dark:text-slate-400">Why urges happen, how long they last and how to ride one out without smoking.</p>
+          </a>
+          <a href="/methods/choosing-a-method/" class="rounded-lg border border-gray-200 dark:border-slate-700 p-4 no-underline hover:-translate-y-1 transition duration-200">
+            <h3 class="font-bold font-heading text-heading mb-1">How to choose a method</h3>
+            <p class="text-sm text-muted dark:text-slate-400">The five questions that narrow the field before the quit date.</p>
+          </a>
+          <a href="/medications/" class="rounded-lg border border-gray-200 dark:border-slate-700 p-4 no-underline hover:-translate-y-1 transition duration-200">
+            <h3 class="font-bold font-heading text-heading mb-1">Quit smoking medications</h3>
+            <p class="text-sm text-muted dark:text-slate-400">NRT, varenicline, bupropion and cytisine compared at class level.</p>
+          </a>
+          <a href="/tools/" class="rounded-lg border border-gray-200 dark:border-slate-700 p-4 no-underline hover:-translate-y-1 transition duration-200">
+            <h3 class="font-bold font-heading text-heading mb-1">All quit tools</h3>
+            <p class="text-sm text-muted dark:text-slate-400">The paper-and-pen versions of the trigger map, craving journal and money counter.</p>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="print-hide">
+      <Sources sources={pageSources} />
+      <CallToAction
+        title="A date, a contact and three if-then lines"
+        subtitle="That is enough structure to start. Print it, then protect the first 72 hours."
+        actions={[
+          { variant: 'primary', text: 'Plan the First 72 Hours', href: '/first-72-hours/' },
+          { text: 'Choose a Method', href: '/methods/choosing-a-method/' },
+        ]}
+      />
+
+      <ReviewStatement updated={reviewed} />
+    </div>
+  </div>
+</Layout>
+
+<style is:global>
+  @media print {
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    body:has(#quit-plan-page) #header,
+    body:has(#quit-plan-page) > footer,
+    body:has(#quit-plan-page) .print-hide {
+      display: none !important;
+    }
+
+    body:has(#quit-plan-page) main {
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    body:has(#quit-plan-page) #plan-sheet {
+      border: 1px solid #999 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      margin: 0 !important;
+      padding: 6mm !important;
+      background: #fff !important;
+      color: #111 !important;
+      font-size: 10.5pt;
+      line-height: 1.35;
+    }
+
+    body:has(#quit-plan-page) #plan-sheet * {
+      color: #111 !important;
+      background: transparent !important;
+      border-color: #bbb !important;
+    }
+
+    body:has(#quit-plan-page) #plan-sheet h2,
+    body:has(#quit-plan-page) #plan-sheet h3 {
+      color: #000 !important;
+    }
+
+    body:has(#quit-plan-page) #plan-sheet a {
+      text-decoration: none !important;
+    }
+
+    body:has(#quit-plan-page) #plan-sheet section {
+      break-inside: avoid;
+    }
+  }
+</style>
+
+<script>
+  const STORAGE_KEY = 'sch-quit-plan-v1';
+
+  const methodNotes = {
+    undecided:
+      'No method chosen yet. Use the method guide before the quit date; the first 72 hours need one support route, even if it is a quitline call.',
+    'cold-turkey':
+      'Clear all cigarettes, lighters and ashtrays the night before. Tell one person the date. Write an if-then line for your three strongest triggers.',
+    'gradual-reduction':
+      'Set the reduction steps and the final quit day in advance. A gradual plan without a fixed final day tends to drift.',
+    nrt: 'Read the product label before the quit date and ask a pharmacist how to use the product. This plan does not include doses, strengths or schedules.',
+    prescription:
+      'Keep the prescriber instructions and the product label. This plan does not include doses, tapering schedules or injection guidance.',
+    behavioural:
+      'Confirm the session dates and put them in the calendar. If possible, keep the first session inside the first week.',
+    combination:
+      'Confirm the support sessions and read the product label. Ask the pharmacist or prescriber how the medicine and the sessions fit together.',
+  };
+
+  const triggerMap = {
+    coffee: {
+      label: 'Morning coffee or tea',
+      instead:
+        'Drink it in a different chair or outside, keep both hands busy for ten minutes, and swap to tea for the first week if coffee is a strong cue.',
+    },
+    meals: {
+      label: 'After meals',
+      instead:
+        'Leave the table immediately, brush your teeth or chew sugar-free gum, and take a short walk instead of sitting where you used to smoke.',
+    },
+    driving: {
+      label: 'Driving or commuting',
+      instead:
+        'Clean the car, keep water and mints within reach, and plan a different route or a podcast for the first week of commutes.',
+    },
+    work: {
+      label: 'Work breaks and deadlines',
+      instead:
+        'Take the break somewhere else, tell one colleague you are quitting, and use a two-minute breathing or walking break when a deadline spikes.',
+    },
+    alcohol: {
+      label: 'Alcohol and social situations',
+      instead:
+        'Keep alcohol out of the house for the first week, hold a glass of water at social events, and leave early if the pressure builds.',
+    },
+    stress: {
+      label: 'Stress or conflict',
+      instead:
+        'Step away for two minutes, breathe out longer than you breathe in, and write down the next single action instead of the whole problem.',
+    },
+    boredom: {
+      label: 'Boredom and waiting',
+      instead:
+        'Keep a small task within reach — water, a puzzle, a message to send — and move to a different room rather than waiting with the urge.',
+    },
+    phone: {
+      label: 'Phone, scrolling or TV',
+      instead:
+        'Change where you sit, keep your hands occupied, and put the phone down for the first ten minutes of the urge.',
+    },
+    evening: {
+      label: 'The evening routine',
+      instead:
+        'Change the sequence: shower earlier, eat somewhere different, and plan one activity that does not pair with a cigarette.',
+    },
+    other: {
+      label: 'Something else',
+      instead:
+        'Write your own if-then line before the quit date: “If [situation], then I will [one specific action].”',
+    },
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function readDate(value) {
+    if (!value) return null;
+    const date = new Date(value + 'T00:00:00');
+    return Number.isNaN(date.getTime()) ? null : date;
+  }
+
+  function formatDate(date) {
+    if (!date) return null;
+    return date.toLocaleDateString(undefined, {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+  }
+
+  function addDays(date, days) {
+    const copy = new Date(date);
+    copy.setDate(copy.getDate() + days);
+    return copy;
+  }
+
+  function selectedTriggers() {
+    return Array.from(document.querySelectorAll('[data-trigger]:checked')).map((input) => input.value);
+  }
+
+  function renderTriggerRows() {
+    const body = $('plan-trigger-rows');
+    if (!body) return;
+    const values = selectedTriggers();
+    body.textContent = '';
+
+    if (!values.length) {
+      const row = document.createElement('tr');
+      const cell = document.createElement('td');
+      cell.colSpan = 2;
+      cell.className = 'py-1.5 pr-3 text-muted dark:text-slate-400';
+      cell.textContent = 'Tick your triggers above to fill this table.';
+      row.appendChild(cell);
+      body.appendChild(row);
+      return;
+    }
+
+    for (const value of values) {
+      const entry = triggerMap[value];
+      if (!entry) continue;
+      const row = document.createElement('tr');
+      row.className = 'border-b border-gray-100 dark:border-slate-800';
+
+      const triggerCell = document.createElement('td');
+      triggerCell.className = 'py-1.5 pr-3 align-top font-semibold text-heading';
+      triggerCell.textContent = entry.label;
+
+      const insteadCell = document.createElement('td');
+      insteadCell.className = 'py-1.5 align-top text-muted dark:text-slate-400';
+      insteadCell.textContent = entry.instead;
+
+      row.append(triggerCell, insteadCell);
+      body.appendChild(row);
+    }
+  }
+
+  function updatePlan() {
+    const dateInput = $('qp-date');
+    const date = readDate(dateInput ? dateInput.value : '');
+    const cigarettes = $('qp-cigarettes') ? $('qp-cigarettes').value.trim() : '';
+    const method = $('qp-method') ? $('qp-method').value : 'undecided';
+    const methodLabel = $('qp-method') && $('qp-method').selectedOptions[0]
+      ? $('qp-method').selectedOptions[0].textContent
+      : 'Not decided yet';
+    const supportName = $('qp-support-name') ? $('qp-support-name').value.trim() : '';
+    const supportPhone = $('qp-support-phone') ? $('qp-support-phone').value.trim() : '';
+    const reasons = $('qp-reasons') ? $('qp-reasons').value.trim() : '';
+
+    $('plan-date').textContent = date ? formatDate(date) : 'Not set yet';
+    $('plan-method').textContent = methodLabel;
+    $('plan-baseline').textContent = cigarettes
+      ? `${cigarettes} cigarettes a day before the quit date (your own estimate)`
+      : 'Not recorded';
+    $('plan-reasons').textContent = reasons || 'Write the reason you want to read on a hard day.';
+    $('plan-support-name').textContent = supportName || 'Not added yet';
+    $('plan-support-phone').textContent = supportPhone || 'Not added yet';
+    $('plan-method-note').textContent = methodNotes[method] || methodNotes.undecided;
+
+    if (date) {
+      $('plan-review-3').textContent = formatDate(addDays(date, 3));
+      $('plan-review-7').textContent = formatDate(addDays(date, 7));
+      $('plan-review-28').textContent = formatDate(addDays(date, 28));
+    } else {
+      $('plan-review-3').textContent = '—';
+      $('plan-review-7').textContent = '—';
+      $('plan-review-28').textContent = '—';
+    }
+
+    renderTriggerRows();
+    $('plan-generated').textContent = new Date().toLocaleDateString(undefined, {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+  }
+
+  function saveAnswers() {
+    const payload = {
+      quitDate: $('qp-date').value,
+      cigarettes: $('qp-cigarettes').value,
+      method: $('qp-method').value,
+      supportName: $('qp-support-name').value,
+      supportPhone: $('qp-support-phone').value,
+      reasons: $('qp-reasons').value,
+      triggers: selectedTriggers(),
+    };
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      const status = $('qp-status');
+      status.textContent = 'Saved in this browser.';
+      window.clearTimeout(status.dataset.timer);
+      status.dataset.timer = String(
+        window.setTimeout(() => {
+          status.textContent = '';
+        }, 2500)
+      );
+    } catch {
+      $('qp-status').textContent = 'Could not save in this browser; the plan still prints.';
+    }
+  }
+
+  function restoreAnswers() {
+    let saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    } catch {
+      saved = null;
+    }
+    if (!saved || typeof saved !== 'object') return;
+
+    if (saved.quitDate) $('qp-date').value = saved.quitDate;
+    if (saved.cigarettes) $('qp-cigarettes').value = saved.cigarettes;
+    if (saved.method) $('qp-method').value = saved.method;
+    if (saved.supportName) $('qp-support-name').value = saved.supportName;
+    if (saved.supportPhone) $('qp-support-phone').value = saved.supportPhone;
+    if (saved.reasons) $('qp-reasons').value = saved.reasons;
+    if (Array.isArray(saved.triggers)) {
+      for (const input of document.querySelectorAll('[data-trigger]')) {
+        input.checked = saved.triggers.includes(input.value);
+      }
+    }
+  }
+
+  function init() {
+    const form = $('quit-plan-form');
+    if (!form) return;
+
+    restoreAnswers();
+    updatePlan();
+
+    // <ClientRouter /> re-renders the page on client-side navigation, so the
+    // same script can run again against a fresh form. Bind listeners once per
+    // form instance and keep the values/plan in sync on every page load.
+    if (form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
+
+    form.addEventListener('input', () => {
+      updatePlan();
+      saveAnswers();
+    });
+    form.addEventListener('change', () => {
+      updatePlan();
+      saveAnswers();
+    });
+
+    $('qp-print').addEventListener('click', () => {
+      updatePlan();
+      window.print();
+    });
+
+    $('qp-clear').addEventListener('click', () => {
+      if (!window.confirm('Clear the answers saved in this browser?')) return;
+      form.reset();
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        /* ignore */
+      }
+      updatePlan();
+      $('qp-status').textContent = 'Answers cleared.';
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+  document.addEventListener('astro:page-load', init);
+</script>
