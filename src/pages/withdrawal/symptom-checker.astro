@@ -1,0 +1,955 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '~/layouts/PageLayout.astro';
+import Sources from '~/components/common/Sources.astro';
+import EvidenceBehind from '~/components/common/EvidenceBehind.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import ReviewStatement from '~/components/common/ReviewStatement.astro';
+import { SITE } from 'astrowind:config';
+import { authorRef, dateFields, organizationRef, siteUrl } from '~/utils/schema';
+import { seoDescription, seoTitle } from '~/utils/seo';
+import { evidenceIdsFor } from '~/utils/evidence';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const site = siteUrl(SITE.site);
+const reviewed = '6 December 2026';
+
+const metadata = {
+  title: seoTitle('Withdrawal Symptom Checker | Quit Smoking Hub'),
+  description: seoDescription(
+    'A free symptom checker for early nicotine withdrawal: compare your symptoms and timing with the usual window, see red flags, and know when to get help.'
+  ),
+};
+
+const pageSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Withdrawal Symptom Checker',
+    url: `${site}/withdrawal/symptom-checker/`,
+    applicationCategory: 'HealthApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description:
+      'A rule-based educational tool that compares reported symptoms and timing with published descriptions of nicotine withdrawal, and routes red-flag symptoms to urgent medical care.',
+    author: authorRef(SITE.site),
+    publisher: organizationRef(SITE.site),
+    ...dateFields(undefined, '2026-12-06'),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'MedicalWebPage',
+    headline: 'Withdrawal symptom checker',
+    name: 'Withdrawal symptom checker',
+    description:
+      'An educational symptom comparison tool for early nicotine withdrawal. It is not a diagnosis and has not been reviewed by a clinician.',
+    url: `${site}/withdrawal/symptom-checker/`,
+    mainEntityOfPage: `${site}/withdrawal/symptom-checker/`,
+    isPartOf: { '@id': `${site}/#website` },
+    author: authorRef(SITE.site),
+    publisher: organizationRef(SITE.site),
+    about: { '@type': 'MedicalCondition', name: 'Nicotine withdrawal' },
+    audience: { '@type': 'Audience', audienceType: 'Adults who have recently stopped smoking' },
+    ...dateFields(undefined, '2026-12-06'),
+  },
+];
+
+const pageSources = [
+  {
+    label: 'WHO — Clinical treatment guideline for tobacco cessation in adults (2024)',
+    url: 'https://www.who.int/publications/i/item/9789240096431',
+  },
+  {
+    label: 'USPSTF — Tobacco smoking cessation in adults, including pregnant persons (2021)',
+    url: 'https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/tobacco-use-in-adults-and-pregnant-women-counseling-and-interventions',
+  },
+  {
+    label: 'NICE NG209 — Tobacco: preventing uptake, promoting quitting and treating dependence',
+    url: 'https://www.nice.org.uk/guidance/ng209',
+  },
+  {
+    label: 'Hughes JR (2007) — Effects of abstinence from tobacco: valid symptoms and time course (R-007)',
+    url: 'https://academic.oup.com/ntr/article/9/3/315/1071235',
+  },
+  {
+    label: 'NHS — Quit smoking',
+    url: 'https://www.nhs.uk/live-well/quit-smoking/',
+  },
+];
+
+// Short, reader-facing labels. The long-form pages keep the full titles.
+const LABELS: Record<string, string> = {
+  cravings: 'Cravings or urges to smoke',
+  irritability: 'Irritability or anger',
+  restlessness: 'Restlessness',
+  concentration: 'Trouble concentrating',
+  sleep: 'Sleep problems or vivid dreams',
+  mood: 'Low mood or sadness',
+  anxiety: 'Anxiety or nervousness',
+  appetite: 'Increased appetite or food cravings',
+  'weight-change': 'Weight change',
+  headache: 'Headache',
+  dizziness: 'Dizziness or lightheadedness',
+  fatigue: 'Fatigue or low energy',
+  cough: 'Cough or throat clearing',
+  constipation: 'Constipation',
+};
+
+// The usual course, kept at the level the withdrawal records support. No
+// percentages, no treatment instructions and no prediction of an individual
+// outcome.
+const COURSE: Record<string, string> = {
+  cravings:
+    'Starts within hours of the last cigarette, is strongest in the first week, then becomes shorter and more situational. Cue-triggered urges can still appear for months.',
+  irritability:
+    'Usually starts within hours, peaks in the first week and declines substantially over two to four weeks.',
+  restlessness: 'Typically peaks in the first few days and eases over one to two weeks.',
+  concentration: 'Most noticeable in the first one to three weeks and improves as the brain adjusts.',
+  sleep:
+    'Common in the first one to three weeks. Many people report sleep settling after about a month; vivid dreams can also come from overnight nicotine patches.',
+  mood:
+    'Most common in the first weeks and usually lifts within two to four weeks. Low mood that deepens or lasts longer needs professional attention.',
+  anxiety: 'Usually peaks in the first week and settles within two to four weeks.',
+  appetite: 'Often rises early and can stay higher for months. Not everyone notices it.',
+  'weight-change':
+    'If weight changes, it usually does so over the first months. Individual variation is wide, and appetite change is only one reason.',
+  headache:
+    'Most often in the first week and usually temporary. Hydration, sleep and a change in caffeine intake all matter.',
+  dizziness:
+    'Usually brief episodes in the first days to weeks, often on standing. It can also have causes unrelated to quitting.',
+  fatigue: 'Common in the first one to two weeks. Sleep, regular meals and gentle activity are the usual first steps.',
+  cough:
+    'Can appear days to weeks after quitting and usually settles over a few weeks. A cough that persists or worsens needs checking.',
+  constipation: 'Usually in the first one to two weeks and settles as the gut adjusts.',
+};
+
+const ORDER = [
+  'cravings',
+  'irritability',
+  'restlessness',
+  'concentration',
+  'sleep',
+  'mood',
+  'anxiety',
+  'appetite',
+  'weight-change',
+  'headache',
+  'dizziness',
+  'fatigue',
+  'cough',
+  'constipation',
+];
+
+const withdrawalRecords = await getCollection('withdrawal');
+const bySlug = new Map(withdrawalRecords.map((record) => [record.data.slug, record]));
+const symptomSlugs = [
+  ...ORDER.filter((slug) => bySlug.has(slug)),
+  ...withdrawalRecords.map((record) => record.data.slug).filter((slug) => !ORDER.includes(slug)),
+];
+
+const symptoms = symptomSlugs.map((slug) => {
+  const record = bySlug.get(slug)!;
+  return {
+    slug,
+    label: LABELS[slug] ?? record.data.title.replace('Withdrawal: ', ''),
+    summary: record.data.summary,
+    expected: COURSE[slug] ?? '',
+    helps: record.data.howPeopleManage.slice(0, 3),
+    seek: record.data.whenToSeekMedicalAdvice,
+    href: `/withdrawal/${slug}/`,
+  };
+});
+
+// `level` decides the wording of the result: emergency cases are routed to
+// emergency services, urgent cases to same-day medical care. Neither is a
+// diagnosis.
+const redFlags = [
+  {
+    key: 'chest',
+    label: 'Chest pain, pressure or tightness',
+    level: 'emergency',
+  },
+  {
+    key: 'breath',
+    label: 'Severe breathlessness at rest, or unable to speak in a full sentence',
+    level: 'emergency',
+  },
+  {
+    key: 'faint',
+    label: 'Fainting, collapse or loss of consciousness',
+    level: 'emergency',
+  },
+  {
+    key: 'blood',
+    label: 'Coughing up blood',
+    level: 'urgent',
+  },
+  {
+    key: 'head',
+    label: 'Sudden severe headache, vision loss, one-sided weakness, confusion or a stiff neck',
+    level: 'emergency',
+  },
+  {
+    key: 'self',
+    label: 'Thoughts of harming yourself or someone else',
+    level: 'emergency',
+  },
+  {
+    key: 'abdomen',
+    label: 'Severe abdominal pain, vomiting blood, or blood in the stool',
+    level: 'urgent',
+  },
+  {
+    key: 'heart',
+    label: 'A racing or irregular heartbeat with chest pain, dizziness or breathlessness',
+    level: 'emergency',
+  },
+];
+
+const buckets = [
+  { value: 'under-day', label: 'Less than 24 hours' },
+  { value: '1-3-days', label: '1–3 days' },
+  { value: '4-7-days', label: '4–7 days' },
+  { value: '1-4-weeks', label: '1–4 weeks' },
+  { value: 'over-month', label: 'More than 4 weeks' },
+];
+
+const impactOptions = [
+  { value: 'mild', label: 'Noticeable, but I can carry on' },
+  { value: 'moderate', label: 'It is interfering with work, sleep or mood' },
+  { value: 'severe', label: 'I cannot function normally' },
+];
+
+const checkerData = { symptoms, redFlags, buckets };
+
+const inline = 'text-primary underline decoration-1 underline-offset-2';
+const checkboxClass =
+  'mt-0.5 h-4 w-4 shrink-0 rounded border-gray-300 text-primary focus:ring-primary dark:border-slate-600';
+const legendClass = 'text-lg font-bold font-heading text-heading dark:text-slate-200';
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={pageSchema} />
+  <Breadcrumbs
+    bar
+    items={[
+      { text: 'Home', href: '/' },
+      { text: 'Withdrawal', href: '/withdrawal/' },
+      { text: 'Symptom checker' },
+    ]}
+  />
+
+  <div id="withdrawal-checker-page">
+    <section class="relative mx-auto max-w-4xl px-4 sm:px-6 pt-8 md:pt-12 pb-4">
+      <p class="text-base font-bold tracking-wide uppercase text-secondary mb-2 text-center">Withdrawal Tool</p>
+      <h1 class="text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading text-heading text-center">
+        Withdrawal symptom checker
+      </h1>
+      <p class="mt-4 max-w-3xl mx-auto text-lg text-muted text-center">
+        Tick what you are feeling and when it started. The checker compares your answers with the documented time
+        course of nicotine withdrawal and flags symptoms that need medical care instead.
+      </p>
+    </section>
+    <p class="mx-auto max-w-4xl px-4 sm:px-6 pb-2 text-xs text-muted dark:text-slate-400">
+      Maintained by <span class="font-semibold">SmokingCessationHub Tech Team</span> · Last updated
+      <span class="font-semibold">{reviewed}</span> · Not reviewed by a clinician
+    </p>
+
+    <section class="mx-auto max-w-4xl px-4 sm:px-6 py-6">
+      <div class="rounded-lg border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-900/40 p-5 text-sm">
+        <p class="text-muted dark:text-slate-400">
+          <span class="font-bold text-heading dark:text-slate-200">What this tool is:</span> a private, rule-based
+          comparison against published descriptions of nicotine withdrawal. It does not diagnose, score your risk,
+          recommend a medicine or replace a clinician. It runs entirely in your browser; nothing you tick is sent to a
+          server or stored.
+        </p>
+        <p class="mt-2 text-muted dark:text-slate-400">
+          <span class="font-bold text-heading dark:text-slate-200">What it cannot know:</span> your medical history,
+          your medicines, whether you are pregnant, or whether a symptom has another cause. Those questions belong in
+          a consultation, not in a web form.
+        </p>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-4xl px-4 sm:px-6 pb-10" aria-labelledby="checker-heading">
+      <h2 id="checker-heading" class="text-2xl font-bold font-heading mb-2">Check this first</h2>
+      <p class="text-sm text-muted dark:text-slate-400 mb-4">
+        The symptoms below are not typical withdrawal. If any apply, contact emergency care now — do not wait for the
+        rest of the result.
+      </p>
+
+      <form id="ws-form" novalidate>
+        <fieldset class="rounded-xl border-2 border-red-200 dark:border-red-900/60 bg-red-50/60 dark:bg-red-950/20 p-5">
+          <legend class="px-2 text-lg font-bold font-heading text-red-800 dark:text-red-300">
+            Red flags
+          </legend>
+          <div class="grid gap-2 sm:grid-cols-2 mt-1">
+            {
+              redFlags.map((flag) => (
+                <label class="flex items-start gap-2 text-sm text-muted dark:text-slate-300">
+                  <input type="checkbox" class={checkboxClass} name="ws-redflag" value={flag.key} />
+                  <span>{flag.label}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <div class="mt-8 space-y-8">
+          <fieldset>
+            <legend class={legendClass}>1. How long since your last cigarette?</legend>
+            <p class="mt-1 text-sm text-muted dark:text-slate-400">
+              Count from the last cigarette, even if you are using nicotine replacement. If you have had a slip, use
+              the date of the most recent cigarette.
+            </p>
+            <div class="mt-3 grid gap-2 sm:grid-cols-2">
+              {
+                buckets.map((bucket) => (
+                  <label class="flex items-center gap-2 rounded-lg border border-gray-200 dark:border-slate-700 px-4 py-3 text-sm text-muted dark:text-slate-300 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                    <input type="radio" class={checkboxClass} name="ws-time" value={bucket.value} />
+                    <span>{bucket.label}</span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class={legendClass}>2. What are you noticing?</legend>
+            <p class="mt-1 text-sm text-muted dark:text-slate-400">
+              Tick everything that applies. The list contains symptoms that are documented in the withdrawal
+              literature or commonly reported after quitting — not every possible symptom.
+            </p>
+            <div class="mt-3 grid gap-2 sm:grid-cols-2">
+              {
+                symptoms.map((symptom) => (
+                  <label class="flex items-start gap-2 text-sm text-muted dark:text-slate-300">
+                    <input type="checkbox" class={checkboxClass} name="ws-symptom" value={symptom.slug} />
+                    <span>{symptom.label}</span>
+                  </label>
+                ))
+              }
+            </div>
+            <p class="mt-3 text-xs text-muted dark:text-slate-400">
+              A symptom that is not on this list cannot be assessed here. Use the red-flag list and contact a clinician
+              if it worries you.
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend class={legendClass}>3. How much is it affecting your day?</legend>
+            <div class="mt-3 grid gap-2">
+              {
+                impactOptions.map((option) => (
+                  <label class="flex items-center gap-2 rounded-lg border border-gray-200 dark:border-slate-700 px-4 py-3 text-sm text-muted dark:text-slate-300 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                    <input type="radio" class={checkboxClass} name="ws-impact" value={option.value} />
+                    <span>{option.label}</span>
+                  </label>
+                ))
+              }
+            </div>
+            <p class="mt-2 text-xs text-muted dark:text-slate-400">
+              Severity changes the advice to seek help. It does not change the red-flag rules.
+            </p>
+          </fieldset>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-8">
+          <button type="button" id="ws-check" class="btn btn-primary">Check my answers</button>
+          <button type="button" id="ws-reset" class="btn btn-secondary">Reset</button>
+          <p id="ws-status" class="sr-only" role="status" aria-live="polite"></p>
+        </div>
+        <noscript>
+          <p class="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+            This checker needs JavaScript to compare your answers. The red-flag list above and the full symptom table
+            below still work without it.
+          </p>
+        </noscript>
+      </form>
+    </section>
+
+    <section class="mx-auto max-w-4xl px-4 sm:px-6 pb-10" aria-labelledby="result-heading">
+      <h2 id="result-heading" class="text-2xl font-bold font-heading mb-2">Your result</h2>
+      <p class="text-sm text-muted dark:text-slate-400 mb-4">
+        Updates as you answer. It is a comparison with published descriptions, not a diagnosis.
+      </p>
+
+      <div
+        id="ws-result"
+        class="rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900/40 p-5 md:p-6"
+      >
+        <p class="text-muted dark:text-slate-400">
+          Answer the questions above to see a comparison. If any red flag applies, contact emergency care now.
+        </p>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-4xl px-4 sm:px-6 py-8">
+      <div class="space-y-10">
+        <div>
+          <h2 class="text-2xl font-bold font-heading mb-4">How the checker reaches its answer</h2>
+          <p class="text-muted dark:text-slate-400">
+            There is no score and no algorithm guessing at a diagnosis. The checker applies four rules, in this order:
+          </p>
+          <ol class="mt-3 list-decimal list-inside space-y-3 text-muted dark:text-slate-400">
+            <li>
+              <strong class="text-heading">Any red flag overrides everything else.</strong> Those symptoms are not part
+              of the usual withdrawal picture, so the result routes you to emergency or urgent care rather than
+              comparing them with a withdrawal timeline.
+            </li>
+            <li>
+              <strong class="text-heading">The timing places the symptom in or outside the usual window.</strong>
+              Most documented symptoms peak in the first week and settle within two to four weeks; craving and
+              increased appetite can persist longer. A symptom that is new or worsening after a month is treated as
+              outside the usual window.
+            </li>
+            <li>
+              <strong class="text-heading">Only documented symptoms are compared.</strong> The checkboxes come from the
+              withdrawal section of this site, which in turn follows the published symptom list and time course. The
+              tool does not have a hidden list of extra diagnoses.
+            </li>
+            <li>
+              <strong class="text-heading">Severity adds a suggestion, not a verdict.</strong> If you say the symptom
+              is severely affecting your day, the result recommends speaking to a clinician or pharmacist. It does not
+              turn severity into a diagnosis.
+            </li>
+          </ol>
+          <p class="mt-3 text-muted dark:text-slate-400">
+            The time windows come from
+            <a href="https://academic.oup.com/ntr/article/9/3/315/1071235" class={inline} target="_blank" rel="noopener noreferrer">Hughes 2007 (R-007)</a>,
+            which describes the validated symptoms and their course. The red-flag wording comes from the “when to seek
+            medical advice” sections of the individual
+            <a href="/withdrawal/" class={inline}>withdrawal pages</a> and matches the red-flag list on the
+            <a href="/withdrawal/timeline/" class={inline}>withdrawal timeline</a>. The tool does not add a claim that
+            is not already on those pages.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold font-heading mb-4">The usual withdrawal window, symptom by symptom</h2>
+          <p class="text-muted dark:text-slate-400">
+            This is the same time course the checker uses. “Usual” is a population description, not a promise about
+            your own week.
+          </p>
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-left text-sm border-collapse">
+              <thead>
+                <tr class="border-b-2 border-gray-300 dark:border-slate-600">
+                  <th class="py-2 pr-4 font-bold text-heading dark:text-slate-200">Symptom</th>
+                  <th class="py-2 pr-4 font-bold text-heading dark:text-slate-200">Typical course</th>
+                  <th class="py-2 font-bold text-heading dark:text-slate-200">Full guide</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  symptoms.map((symptom) => (
+                    <tr class="border-b border-gray-100 dark:border-slate-800 align-top">
+                      <td class="py-2.5 pr-4 font-semibold text-heading dark:text-slate-300">{symptom.label}</td>
+                      <td class="py-2.5 pr-4 text-muted dark:text-slate-400">{symptom.expected}</td>
+                      <td class="py-2.5">
+                        <a href={symptom.href} class={inline}>
+                          Read
+                        </a>
+                      </td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold font-heading mb-4">What is not withdrawal</h2>
+          <p class="text-muted dark:text-slate-400">
+            For most people, nicotine withdrawal is uncomfortable rather than medically dangerous. The red-flag
+            symptoms are different: they can signal another medical problem, and the fact that you have recently quit
+            does not make them safe to wait out.
+          </p>
+          <ul class="mt-3 list-disc list-inside space-y-3 text-muted dark:text-slate-400">
+            <li>
+              <strong class="text-heading">Chest pain, pressure or tightness.</strong> Call emergency services. Do not
+              drive yourself.
+            </li>
+            <li>
+              <strong class="text-heading">Severe breathlessness at rest.</strong> If you cannot finish a sentence,
+              treat it as an emergency.
+            </li>
+            <li>
+              <strong class="text-heading">Fainting or collapse.</strong> Even a brief loss of consciousness needs
+              assessment, especially if it caused a fall or injury.
+            </li>
+            <li>
+              <strong class="text-heading">Coughing up blood.</strong> Contact urgent medical care the same day. A
+              recovery cough can produce phlegm, but blood is not part of the usual picture.
+            </li>
+            <li>
+              <strong class="text-heading">Sudden severe headache or neurological symptoms.</strong> Vision loss,
+              one-sided weakness, confusion or a stiff neck need emergency assessment.
+            </li>
+            <li>
+              <strong class="text-heading">Thoughts of harming yourself or someone else.</strong> Contact emergency
+              services or a local crisis line now. Quitting does not mean coping alone.
+            </li>
+            <li>
+              <strong class="text-heading">Severe abdominal pain or blood in vomit or stool.</strong> Seek urgent
+              medical advice rather than attributing it to withdrawal.
+            </li>
+            <li>
+              <strong class="text-heading">A racing or irregular heartbeat with other symptoms.</strong> Chest pain,
+              dizziness or breathlessness with palpitations needs urgent assessment.
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold font-heading mb-4">If you use nicotine replacement or a prescription medicine</h2>
+          <p class="text-muted dark:text-slate-400">
+            Some symptoms people notice after quitting can also be side effects of a nicotine product or another
+            medicine. Overnight nicotine patches, for example, are associated with vivid dreams. The checker does not
+            know what you use, so it cannot separate withdrawal from a product effect.
+          </p>
+          <p class="mt-3 text-muted dark:text-slate-400">
+            Read the product label and ask the pharmacist or prescriber who supplied it. Do not stop a prescribed
+            medicine on your own, and do not change how you use a product because of a result from this page. This
+            page contains no doses, strengths, tapering schedules or injection instructions.
+          </p>
+          <p class="mt-3 text-muted dark:text-slate-400">
+            If you have not chosen a medicine and want to understand the options, the
+            <a href="/medications/" class={inline}>medications section</a> explains the classes at the level the
+            evidence supports. The
+            <a href="/questions/do-i-need-a-doctor-to-quit-smoking/" class={inline}>question guide</a>
+            covers when a clinician adds value.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold font-heading mb-4">What may help while you wait it out</h2>
+          <p class="text-muted dark:text-slate-400">
+            These are general comfort measures from the withdrawal pages, not treatments for a medical cause. If a red
+            flag applies, they are not a substitute for care.
+          </p>
+          <ul class="mt-3 list-disc list-inside space-y-2 text-muted dark:text-slate-400">
+            <li>Keep water nearby and eat at regular times; changes in appetite and caffeine intake affect how you feel.</li>
+            <li>Protect a regular sleep window, and avoid late caffeine if sleep is broken.</li>
+            <li>Use short walks or gentle activity rather than long sedentary stretches.</li>
+            <li>Use slow breathing with a longer out-breath than in-breath when tension rises.</li>
+            <li>Tell one person what you are doing, and use the support contact you named in your quit plan.</li>
+            <li>
+              Follow the <a href="/first-72-hours/" class={inline}>first-72-hours plan</a> for the peak, and the
+              <a href="/first-month/" class={inline}>first-month guide</a> for the weeks after it.
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold font-heading mb-4">When to speak to a clinician even without a red flag</h2>
+          <p class="text-muted dark:text-slate-400">
+            The checker can say “this fits the usual pattern”. It cannot say “this is definitely withdrawal”. Book an
+            appointment if:
+          </p>
+          <ul class="mt-3 list-disc list-inside space-y-2 text-muted dark:text-slate-400">
+            <li>a symptom is new, worsening or still present after four weeks;</li>
+            <li>it is severely affecting work, sleep, eating or your ability to care for yourself or others;</li>
+            <li>low mood is deepening, or you are having thoughts of self-harm (treat this as urgent, not a routine appointment);</li>
+            <li>you are pregnant or breastfeeding — the checker does not adjust for pregnancy, and medication questions need proper advice;</li>
+            <li>you have a long-term condition or take other medicines, and you are unsure whether the symptom is related to either;</li>
+            <li>the symptom started before you quit, or does not fit the pattern on this page.</li>
+          </ul>
+          <p class="mt-3 text-muted dark:text-slate-400">
+            If you are in the UK, a GP or NHS stop-smoking service can review symptoms and support. In the US, a
+            primary-care clinician or a state quitline can help. Elsewhere, start with your usual clinician or
+            pharmacist.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold font-heading mb-4">Questions people ask</h2>
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-bold font-heading mb-2">How long does nicotine withdrawal last?</h3>
+              <p class="text-muted dark:text-slate-400">
+                Symptoms usually begin within hours of the last cigarette, peak in the first week and settle within two
+                to four weeks. Craving and increased appetite can persist longer, and cue-triggered urges can reappear
+                in high-risk situations. The
+                <a href="/withdrawal/timeline/" class={inline}>hour-by-hour timeline</a> walks through each stage.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold font-heading mb-2">Can withdrawal be dangerous?</h3>
+              <p class="text-muted dark:text-slate-400">
+                For most people, nicotine withdrawal is uncomfortable rather than dangerous. The red-flag symptoms on
+                this page are not typical withdrawal, and they can signal another medical problem. That is why the
+                checker routes them to urgent care instead of comparing them with a timeline.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold font-heading mb-2">What if my symptom started before I quit?</h3>
+              <p class="text-muted dark:text-slate-400">
+                The checker assumes the symptom began after the last cigarette, because that is the only timing it can
+                compare. A symptom that predates the quit, or that is worsening, needs its own assessment. Quitting can
+                change how a condition feels, but it does not rule out other causes.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold font-heading mb-2">Does a bad symptom mean I should start smoking again?</h3>
+              <p class="text-muted dark:text-slate-400">
+                No. A symptom is information about what needs support, not a reason to resume smoking. If the symptom is
+                severe or persistent, get it assessed; if the quit itself is wobbling, the
+                <a href="/relapse/" class={inline}>relapse section</a> covers how to restart without treating a slip as
+                a verdict.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold font-heading mb-2">Can I use this checker if I am pregnant or breastfeeding?</h3>
+              <p class="text-muted dark:text-slate-400">
+                You can read it, but it does not adjust for pregnancy or breastfeeding, and it does not give medication
+                advice. Speak to a clinician or pharmacist about symptoms and about any cessation medicine. The
+                <a href="/populations/pregnancy/" class={inline}>pregnancy page</a> explains the general guidance and
+                the questions worth asking.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav aria-label="Related guides" class="mx-auto max-w-4xl px-4 sm:px-6 pb-4">
+      <div class="rounded-lg border border-gray-200 dark:border-slate-700 p-6">
+        <p class="text-xl font-bold font-heading mb-4">Related guides</p>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <a
+            href="/withdrawal/timeline/"
+            class="rounded-lg border border-gray-200 dark:border-slate-700 p-4 no-underline hover:-translate-y-1 transition duration-200"
+          >
+            <h3 class="font-bold font-heading text-heading mb-1">Withdrawal timeline</h3>
+            <p class="text-sm text-muted dark:text-slate-400">What happens hour by hour and week by week, and when each symptom usually settles.</p>
+          </a>
+          <a
+            href="/first-72-hours/"
+            class="rounded-lg border border-gray-200 dark:border-slate-700 p-4 no-underline hover:-translate-y-1 transition duration-200"
+          >
+            <h3 class="font-bold font-heading text-heading mb-1">The first 72 hours</h3>
+            <p class="text-sm text-muted dark:text-slate-400">The peak of the withdrawal curve, and what to do when a craving hits.</p>
+          </a>
+          <a
+            href="/cravings/"
+            class="rounded-lg border border-gray-200 dark:border-slate-700 p-4 no-underline hover:-translate-y-1 transition duration-200"
+          >
+            <h3 class="font-bold font-heading text-heading mb-1">Cravings and triggers</h3>
+            <p class="text-sm text-muted dark:text-slate-400">Why urges happen, how long they last and how to ride one out.</p>
+          </a>
+          <a
+            href="/quit-plan/"
+            class="rounded-lg border border-gray-200 dark:border-slate-700 p-4 no-underline hover:-translate-y-1 transition duration-200"
+          >
+            <h3 class="font-bold font-heading text-heading mb-1">Quit plan builder</h3>
+            <p class="text-sm text-muted dark:text-slate-400">Print a one-page plan with your date, method, triggers and support contact.</p>
+          </a>
+          <a
+            href="/medications/"
+            class="rounded-lg border border-gray-200 dark:border-slate-700 p-4 no-underline hover:-translate-y-1 transition duration-200"
+          >
+            <h3 class="font-bold font-heading text-heading mb-1">Quit smoking medications</h3>
+            <p class="text-sm text-muted dark:text-slate-400">NRT, varenicline, bupropion and cytisine at class level, with the evidence.</p>
+          </a>
+          <a
+            href="/tools/"
+            class="rounded-lg border border-gray-200 dark:border-slate-700 p-4 no-underline hover:-translate-y-1 transition duration-200"
+          >
+            <h3 class="font-bold font-heading text-heading mb-1">All quit tools</h3>
+            <p class="text-sm text-muted dark:text-slate-400">The paper-and-pen versions of the trigger map, craving journal and money counter.</p>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <Sources sources={pageSources} />
+    <EvidenceBehind ids={evidenceIdsFor(Astro.url.pathname)} />
+    <CallToAction
+      title="A symptom is information, not a verdict"
+      subtitle="Use the timeline to see what usually settles, and get help for anything that does not."
+      actions={[
+        { variant: 'primary', text: 'Open the Withdrawal Timeline', href: '/withdrawal/timeline/' },
+        { text: 'Build a Quit Plan', href: '/quit-plan/' },
+      ]}
+    />
+
+    <ReviewStatement updated={reviewed} />
+  </div>
+
+  <script type="application/json" id="ws-data" set:html={JSON.stringify(checkerData).replace(/</g, '\\u003c')}></script>
+
+  <script>
+    const DATA = JSON.parse(document.getElementById('ws-data')?.textContent || '{}');
+    const SYMPTOMS = new Map((DATA.symptoms || []).map((symptom) => [symptom.slug, symptom]));
+    const FLAGS = new Map((DATA.redFlags || []).map((flag) => [flag.key, flag]));
+
+    // Re-queried in init(): <ClientRouter /> replaces the DOM on client-side
+    // navigation, so module-level element references would point at a detached
+    // form after navigating away and back.
+    let form = null;
+    let result = null;
+    let status = null;
+
+    function node(tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text !== undefined) element.textContent = text;
+      return element;
+    }
+
+    function checkedValues(name) {
+      if (!form) return [];
+      return Array.from(form.querySelectorAll(`input[name="${name}"]:checked`)).map((input) => input.value);
+    }
+
+    function addBanner(title, body, tone) {
+      const tones = {
+        urgent: 'rounded-xl border-2 border-red-300 bg-red-50 p-5 dark:border-red-800 dark:bg-red-950/30',
+        caution: 'rounded-xl border-2 border-amber-300 bg-amber-50 p-5 dark:border-amber-800 dark:bg-amber-950/30',
+        normal: 'rounded-xl border-2 border-sky-300 bg-sky-50 p-5 dark:border-sky-800 dark:bg-sky-950/30',
+        neutral: 'rounded-xl border border-gray-200 bg-gray-50 p-5 dark:border-slate-700 dark:bg-slate-900/40',
+      };
+      const banner = node('div', tones[tone] || tones.neutral);
+      banner.appendChild(
+        node(
+          'h3',
+          'text-xl font-bold font-heading mb-2 ' +
+            (tone === 'urgent'
+              ? 'text-red-900 dark:text-red-200'
+              : tone === 'caution'
+                ? 'text-amber-900 dark:text-amber-200'
+                : tone === 'normal'
+                  ? 'text-sky-900 dark:text-sky-200'
+                  : 'text-heading dark:text-slate-200'),
+          title
+        )
+      );
+      banner.appendChild(node('p', 'text-sm text-muted dark:text-slate-300', body));
+      result.appendChild(banner);
+      return banner;
+    }
+
+    function addDisclaimer() {
+      result.appendChild(
+        node(
+          'p',
+          'mt-4 text-xs text-muted dark:text-slate-500',
+          'This is an educational comparison, not a diagnosis. It has not been reviewed by a clinician, and it does not know your medical history, medicines or pregnancy status. If a symptom worries you, contact a clinician.'
+        )
+      );
+    }
+
+    function renderUrgent(flags) {
+      const emergency = flags.some((flag) => flag.level === 'emergency');
+      const title = emergency ? 'Call emergency services now' : 'Contact urgent medical care today';
+      const body = emergency
+        ? 'One of your answers is a red flag. This is not something to wait out or treat as withdrawal. Call your local emergency number — 911 in the US, 999 in the UK, or your country’s emergency service. If you are with someone, tell them what is happening. If you are thinking about harming yourself, contact emergency services or a local crisis line now.'
+        : 'One of your answers needs urgent assessment. This is not something to wait out or treat as withdrawal. Contact urgent care, your doctor or your local health service today. If the symptom is severe or getting worse, call emergency services.';
+
+      addBanner(title, body, 'urgent');
+
+      const list = node('ul', 'mt-4 list-disc list-inside space-y-2 text-sm text-red-900 dark:text-red-200');
+      for (const flag of flags) {
+        list.appendChild(node('li', '', flag.label));
+      }
+      result.appendChild(list);
+
+      result.appendChild(
+        node(
+          'p',
+          'mt-4 text-sm text-muted dark:text-slate-300',
+          'The checker cannot tell what is causing these symptoms. Do not wait for the rest of the comparison; get the red flag assessed first.'
+        )
+      );
+
+      addDisclaimer();
+      status.textContent = emergency
+        ? 'Result updated: red flag present. Call emergency services.'
+        : 'Result updated: red flag present. Contact urgent medical care today.';
+    }
+
+    function addSelectedCards(slugs) {
+      const selected = slugs.map((slug) => SYMPTOMS.get(slug)).filter(Boolean);
+      if (!selected.length) return;
+
+      const heading = node(
+        'h4',
+        'mt-6 mb-2 text-lg font-bold font-heading text-heading dark:text-slate-200',
+        'What you selected'
+      );
+      result.appendChild(heading);
+
+      const grid = node('div', 'grid gap-4 sm:grid-cols-2');
+      for (const symptom of selected) {
+        const card = node('article', 'rounded-lg border border-gray-200 p-4 dark:border-slate-700');
+        const title = node('h5', 'font-bold font-heading text-heading dark:text-slate-200');
+        const link = node('a', 'text-primary underline decoration-1 underline-offset-2', symptom.label);
+        link.href = symptom.href;
+        title.appendChild(link);
+        card.appendChild(title);
+
+        if (symptom.expected) {
+          card.appendChild(node('p', 'mt-2 text-xs font-bold uppercase tracking-wide text-secondary', 'Typical course'));
+          card.appendChild(node('p', 'mt-1 text-sm text-muted dark:text-slate-400', symptom.expected));
+        }
+
+        if (symptom.helps && symptom.helps.length) {
+          card.appendChild(node('p', 'mt-3 text-xs font-bold uppercase tracking-wide text-secondary', 'What may help'));
+          const helps = node('ul', 'mt-1 list-disc list-inside space-y-1 text-sm text-muted dark:text-slate-400');
+          for (const help of symptom.helps) {
+            helps.appendChild(node('li', '', help));
+          }
+          card.appendChild(helps);
+        }
+
+        const seek = node('p', 'mt-3 text-sm text-muted dark:text-slate-400');
+        seek.appendChild(node('strong', 'text-heading dark:text-slate-200', 'Get advice if: '));
+        seek.appendChild(document.createTextNode(symptom.seek));
+        card.appendChild(seek);
+
+        grid.appendChild(card);
+      }
+      result.appendChild(grid);
+    }
+
+    function renderComparison(time, slugs, impact) {
+      const outsideWindow = time === 'over-month';
+      const title = outsideWindow
+        ? 'Your answers are outside the usual withdrawal window'
+        : 'Your answers fit the usual withdrawal window';
+      const body = outsideWindow
+        ? 'Most withdrawal symptoms settle within two to four weeks. A symptom that is new, worse or still present after a month can still be connected to quitting, but it also has other possible causes. This checker cannot tell the difference, so the useful next step is a conversation with a clinician or pharmacist.'
+        : 'The symptoms you selected are among those described in the withdrawal literature or commonly reported after quitting, and the timing you gave falls inside the period when they usually peak and settle. That is a description of a pattern, not a diagnosis, and it does not rule out another cause.';
+
+      addBanner(title, body, outsideWindow ? 'caution' : 'normal');
+
+      if (impact === 'severe') {
+        const note = node(
+          'div',
+          'mt-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200',
+          'You described this as severely affecting your day. Severity does not identify the cause, but it is a reason to speak to a clinician or pharmacist rather than wait.'
+        );
+        result.appendChild(note);
+      }
+
+      addSelectedCards(slugs);
+
+      const next = node('div', 'mt-6 rounded-lg border border-gray-200 p-4 text-sm dark:border-slate-700');
+      next.appendChild(node('p', 'font-bold text-heading dark:text-slate-200', 'What to do with this result'));
+      const list = node('ul', 'mt-2 list-disc list-inside space-y-1 text-muted dark:text-slate-400');
+      list.appendChild(node('li', '', 'Use the timeline to see what usually settles, and when.'));
+      list.appendChild(node('li', '', 'If you use NRT or a prescription medicine, ask the pharmacist or prescriber about anything that feels like a side effect. Do not stop it on your own.'));
+      list.appendChild(node('li', '', 'If the symptom is severe, worsening, or still present after four weeks, book an appointment.'));
+      next.appendChild(list);
+      result.appendChild(next);
+
+      addDisclaimer();
+      status.textContent = outsideWindow
+        ? 'Result updated: outside the usual withdrawal window. Consider speaking to a clinician.'
+        : 'Result updated: fits the usual withdrawal window. This is not a diagnosis.';
+    }
+
+    function renderPrompt(title, body) {
+      addBanner(title, body, 'neutral');
+      addDisclaimer();
+      status.textContent = `Result updated: ${title.toLowerCase()}`;
+    }
+
+    function renderEmptyState() {
+      result.textContent = '';
+      result.appendChild(
+        node(
+          'p',
+          'text-muted dark:text-slate-400',
+          'Answer the questions above to see a comparison. If any red flag applies, contact emergency care now.'
+        )
+      );
+    }
+
+    function renderResult() {
+      if (!result) return;
+
+      const flags = checkedValues('ws-redflag').map((key) => FLAGS.get(key)).filter(Boolean);
+      const time = checkedValues('ws-time')[0];
+      const slugs = checkedValues('ws-symptom');
+      const impact = checkedValues('ws-impact')[0];
+
+      if (!flags.length && !time && !slugs.length && !impact) {
+        renderEmptyState();
+        status.textContent = '';
+        return;
+      }
+
+      result.textContent = '';
+
+      if (flags.length) {
+        renderUrgent(flags);
+        return;
+      }
+
+      if (!time) {
+        renderPrompt(
+          'Start with the timing',
+          'Choose how long it has been since your last cigarette. The same symptom can mean different things in the first day and after a month, and the checker needs that context before it can compare anything.'
+        );
+        return;
+      }
+
+      if (!slugs.length) {
+        renderPrompt(
+          'No symptoms selected',
+          'Tick the symptoms you are noticing. If you feel unwell but none of the listed symptoms fit, this checker cannot assess it — use the red-flag list and contact a clinician if you are worried.'
+        );
+        return;
+      }
+
+      renderComparison(time, slugs, impact);
+    }
+
+    function init() {
+      form = document.getElementById('ws-form');
+      result = document.getElementById('ws-result');
+      status = document.getElementById('ws-status');
+      if (!form) return;
+      if (form.dataset.bound === 'true') {
+        renderResult();
+        return;
+      }
+      form.dataset.bound = 'true';
+
+      form.addEventListener('change', renderResult);
+
+      const check = document.getElementById('ws-check');
+      if (check) {
+        check.addEventListener('click', () => {
+          renderResult();
+          document.getElementById('result-heading')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      const reset = document.getElementById('ws-reset');
+      if (reset) {
+        reset.addEventListener('click', () => {
+          form.reset();
+          renderResult();
+          status.textContent = 'Answers cleared.';
+          form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      renderResult();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+    document.addEventListener('astro:page-load', init);
+  </script>
+</Layout>

@@ -23,6 +23,7 @@ export const headerData = {
       text: 'Withdrawal & Cravings',
       links: [
         { text: 'Nicotine Withdrawal', href: getPermalink('/withdrawal') },
+        { text: 'Withdrawal Symptom Checker', href: getPermalink('/withdrawal/symptom-checker') },
         { text: 'Cravings', href: getPermalink('/cravings') },
         { text: 'Smoking Triggers', href: getPermalink('/triggers') },
         { text: 'Relapse & Recovery', href: getPermalink('/relapse') },

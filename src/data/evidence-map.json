@@ -372,6 +372,10 @@
         "label": "Withdrawal: Sleep Problems"
       },
       {
+        "url": "/withdrawal/symptom-checker/",
+        "label": "Withdrawal symptom checker"
+      },
+      {
         "url": "/withdrawal/timeline/",
         "label": "Nicotine withdrawal timeline"
       },
@@ -1078,6 +1082,10 @@
         "label": "Weight gain after quitting"
       },
       {
+        "url": "/withdrawal/symptom-checker/",
+        "label": "Withdrawal symptom checker"
+      },
+      {
         "url": "/withdrawal/timeline/",
         "label": "Nicotine withdrawal timeline"
       }
@@ -1367,6 +1375,10 @@
       {
         "url": "/weight-gain/",
         "label": "Weight gain after quitting"
+      },
+      {
+        "url": "/withdrawal/symptom-checker/",
+        "label": "Withdrawal symptom checker"
       },
       {
         "url": "/withdrawal/timeline/",
@@ -1811,6 +1823,11 @@
     ],
     "/withdrawal/sleep/": [
       "R-007"
+    ],
+    "/withdrawal/symptom-checker/": [
+      "R-007",
+      "R-012",
+      "R-014"
     ],
     "/comparisons/": [
       "R-008",

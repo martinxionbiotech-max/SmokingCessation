@@ -32,6 +32,7 @@ const staticPages = {
   'src/pages/comparisons/index.astro': { url: '/comparisons/', label: 'Methods compared' },
   'src/pages/withdrawal/index.astro': { url: '/withdrawal/', label: 'Nicotine withdrawal' },
   'src/pages/withdrawal/timeline.astro': { url: '/withdrawal/timeline/', label: 'Nicotine withdrawal timeline' },
+  'src/pages/withdrawal/symptom-checker.astro': { url: '/withdrawal/symptom-checker/', label: 'Withdrawal symptom checker' },
   'src/pages/timeline.astro': { url: '/timeline/', label: 'Quit timeline' },
   'src/pages/cravings.astro': { url: '/cravings/', label: 'Cravings, triggers and relapse prevention' },
   'src/pages/triggers/index.astro': { url: '/triggers/', label: 'Smoking triggers' },
