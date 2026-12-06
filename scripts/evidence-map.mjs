@@ -35,6 +35,7 @@ const staticPages = {
   'src/pages/withdrawal/symptom-checker.astro': { url: '/withdrawal/symptom-checker/', label: 'Withdrawal symptom checker' },
   'src/pages/timeline.astro': { url: '/timeline/', label: 'Quit timeline' },
   'src/pages/cravings.astro': { url: '/cravings/', label: 'Cravings, triggers and relapse prevention' },
+  'src/pages/craving-sos.astro': { url: '/craving-sos/', label: 'Craving SOS' },
   'src/pages/triggers/index.astro': { url: '/triggers/', label: 'Smoking triggers' },
   'src/pages/relapse.astro': { url: '/relapse/', label: 'Relapse and recovery' },
   'src/pages/first-72-hours.astro': { url: '/first-72-hours/', label: 'The first 72 hours' },

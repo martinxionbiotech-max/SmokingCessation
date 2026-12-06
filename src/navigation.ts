@@ -25,6 +25,7 @@ export const headerData = {
         { text: 'Nicotine Withdrawal', href: getPermalink('/withdrawal') },
         { text: 'Withdrawal Symptom Checker', href: getPermalink('/withdrawal/symptom-checker') },
         { text: 'Cravings', href: getPermalink('/cravings') },
+        { text: 'Craving SOS', href: getPermalink('/craving-sos') },
         { text: 'Smoking Triggers', href: getPermalink('/triggers') },
         { text: 'Relapse & Recovery', href: getPermalink('/relapse') },
       ],
@@ -68,6 +69,7 @@ export const footerData = {
       links: [
         { text: 'Nicotine Withdrawal', href: getPermalink('/withdrawal') },
         { text: 'Cravings', href: getPermalink('/cravings') },
+        { text: 'Craving SOS', href: getPermalink('/craving-sos') },
         { text: 'Smoking Triggers', href: getPermalink('/triggers') },
         { text: 'Relapse & Recovery', href: getPermalink('/relapse') },
       ],

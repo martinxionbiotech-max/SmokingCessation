@@ -1,0 +1,940 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '~/layouts/PageLayout.astro';
+import Sources from '~/components/common/Sources.astro';
+import EvidenceBehind from '~/components/common/EvidenceBehind.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import ReviewStatement from '~/components/common/ReviewStatement.astro';
+import { SITE } from 'astrowind:config';
+import { authorRef, dateFields, organizationRef, siteUrl } from '~/utils/schema';
+import { seoDescription, seoTitle } from '~/utils/seo';
+import { evidenceIdsFor } from '~/utils/evidence';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const site = siteUrl(SITE.site);
+const reviewed = '6 December 2026';
+
+const metadata = {
+  title: seoTitle('Craving SOS: Ride Out an Urge in 5 Minutes'),
+  description: seoDescription(
+    'In the middle of a cigarette craving? Pick your trigger, run a private five-minute guided pause, and choose your next step. Not a diagnosis.'
+  ),
+};
+
+const pageSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Craving SOS',
+    url: `${site}/craving-sos/`,
+    applicationCategory: 'HealthApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript for the guided timer',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description:
+      'An in-the-moment educational tool for a smoking craving: select a trigger, follow a five-minute guided pause, and choose a next step. It is not a diagnosis or a treatment.',
+    author: authorRef(SITE.site),
+    publisher: organizationRef(SITE.site),
+    ...dateFields(undefined, '2026-12-06'),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'MedicalWebPage',
+    headline: 'Craving SOS: ride out the urge',
+    name: 'Craving SOS: ride out the urge',
+    description:
+      'A five-minute guided pause for a cigarette craving, with trigger-specific coping suggestions. Educational information; not reviewed by a clinician.',
+    url: `${site}/craving-sos/`,
+    mainEntityOfPage: `${site}/craving-sos/`,
+    isPartOf: { '@id': `${site}/#website` },
+    author: authorRef(SITE.site),
+    publisher: organizationRef(SITE.site),
+    about: { '@type': 'MedicalCondition', name: 'Tobacco use disorder' },
+    audience: { '@type': 'Audience', audienceType: 'Adults who smoke and want to stop' },
+    ...dateFields(undefined, '2026-12-06'),
+  },
+];
+
+const pageSources = [
+  {
+    label: 'WHO — Clinical treatment guideline for tobacco cessation in adults (2024)',
+    url: 'https://www.who.int/publications/i/item/9789240096431',
+  },
+  {
+    label: 'USPSTF — Tobacco smoking cessation in adults, including pregnant persons (2021)',
+    url: 'https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/tobacco-use-in-adults-and-pregnant-women-counseling-and-interventions',
+  },
+  {
+    label: 'NICE NG209 — Tobacco: preventing uptake, promoting quitting and treating dependence',
+    url: 'https://www.nice.org.uk/guidance/ng209',
+  },
+  {
+    label: 'Hughes JR (2007) — Effects of abstinence from tobacco: valid symptoms and time course (R-007)',
+    url: 'https://academic.oup.com/ntr/article/9/3/315/1071235',
+  },
+  {
+    label: 'Cochrane — Nicotine replacement therapy for smoking cessation (R-001)',
+    url: 'https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD000146.pub4/full',
+  },
+  {
+    label: 'NHS — Quit smoking',
+    url: 'https://www.nhs.uk/live-well/quit-smoking/',
+  },
+];
+
+// Short, reader-facing trigger labels. The long-form pages keep the full
+// titles and the reasoning behind each strategy.
+const LABELS: Record<string, string> = {
+  'after-meals': 'After a meal',
+  alcohol: 'Alcohol',
+  anger: 'Anger or irritability',
+  anxiety: 'Anxiety',
+  boredom: 'Boredom',
+  coffee: 'Coffee',
+  driving: 'Driving',
+  fatigue: 'Tiredness',
+  'friends-who-smoke': 'Friends who smoke',
+  loneliness: 'Loneliness',
+  'morning-routine': 'Morning routine',
+  nighttime: 'Nighttime',
+  'social-events': 'Social events',
+  stress: 'Stress',
+  'work-breaks': 'Work breaks',
+};
+
+const ORDER = [
+  'morning-routine',
+  'coffee',
+  'after-meals',
+  'stress',
+  'anxiety',
+  'anger',
+  'boredom',
+  'fatigue',
+  'nighttime',
+  'work-breaks',
+  'driving',
+  'alcohol',
+  'social-events',
+  'friends-who-smoke',
+  'loneliness',
+];
+
+const triggerRecords = await getCollection('trigger');
+const bySlug = new Map(triggerRecords.map((record) => [record.data.slug, record]));
+const triggerSlugs = [
+  ...ORDER.filter((slug) => bySlug.has(slug)),
+  ...triggerRecords.map((record) => record.data.slug).filter((slug) => !ORDER.includes(slug)),
+];
+
+const triggers = triggerSlugs.map((slug) => {
+  const record = bySlug.get(slug)!;
+  return {
+    slug,
+    label: LABELS[slug] ?? record.data.title.replace(/\s+as (a|an) .*Trigger$/i, ''),
+    summary: record.data.summary,
+    strategies: record.data.practicalStrategies.slice(0, 3),
+    href: `/triggers/${slug}/`,
+  };
+});
+
+const toolData = { triggers };
+
+const inline = 'text-primary underline decoration-1 underline-offset-2';
+const tableHead = 'py-2 pr-4 font-bold text-heading dark:text-slate-200';
+const tableRow = 'border-b border-gray-100 dark:border-slate-800';
+const tableCell = 'py-3 pr-4 align-top';
+const chipClass =
+  'sos-chip rounded-full border border-gray-300 dark:border-slate-600 px-3.5 py-2 text-sm text-muted dark:text-slate-300 hover:border-primary';
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={pageSchema} />
+  <Breadcrumbs
+    bar
+    items={[
+      { text: 'Home', href: '/' },
+      { text: 'Cravings', href: '/cravings/' },
+      { text: 'Craving SOS' },
+    ]}
+  />
+
+  <div id="craving-sos-page">
+    <section class="relative mx-auto max-w-4xl px-4 sm:px-6 pt-8 md:pt-12 pb-4">
+      <p class="text-base font-bold tracking-wide uppercase text-secondary mb-2 text-center">In-the-moment tool</p>
+      <h1 class="text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading text-heading text-center">
+        Craving SOS: ride out the urge
+      </h1>
+      <p class="mt-4 max-w-3xl mx-auto text-lg text-muted text-center">
+        A craving is loud, physical and convincing. This page gives you a five-minute pause: pick what set it off,
+        follow one step at a time, and decide what happens next after the wave has changed shape.
+      </p>
+    </section>
+    <p class="mx-auto max-w-4xl px-4 sm:px-6 pb-2 text-xs text-muted dark:text-slate-400">
+      Maintained by <span class="font-semibold">SmokingCessationHub Tech Team</span> · Last updated
+      <span class="font-semibold">{reviewed}</span> · Not reviewed by a clinician
+    </p>
+
+    <section class="mx-auto max-w-4xl px-4 sm:px-6 py-6">
+      <div class="rounded-lg border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-900/40 p-5 text-sm">
+        <p class="text-muted dark:text-slate-400">
+          <span class="font-bold text-heading dark:text-slate-200">What this tool is:</span> a private, in-the-moment
+          coping tool built from this site’s <a href="/cravings/" class={inline}>cravings guide</a> and
+          <a href="/triggers/" class={inline}>trigger pages</a>. It does not diagnose, score your risk, recommend a
+          medicine or promise that a craving will pass. It runs entirely in your browser; nothing you choose is sent to
+          a server or stored.
+        </p>
+        <p class="mt-2 text-muted dark:text-slate-400">
+          <span class="font-bold text-heading dark:text-slate-200">What it cannot know:</span> your medical history,
+          your medicines, whether you are pregnant, or whether the urge is attached to hunger, alcohol, a conflict or
+          something else. Those questions belong in a conversation, not in a web form.
+        </p>
+      </div>
+
+      <div class="mt-4 rounded-lg border-2 border-red-200 dark:border-red-900/60 bg-red-50/70 dark:bg-red-950/20 p-4 text-sm">
+        <p class="font-bold text-red-800 dark:text-red-300">Before you start: this is not a craving symptom</p>
+        <p class="mt-1 text-red-900/90 dark:text-red-200/90">
+          Chest pain, severe breathlessness, fainting and thoughts of harming yourself are not part of a craving. If
+          any of those are present, stop and get emergency help now — call your local emergency number (911 in the US,
+          999 in the UK) or a local crisis line. Do not wait for the timer.
+        </p>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-4xl px-4 sm:px-6 pb-10" aria-labelledby="sos-heading">
+      <h2 id="sos-heading" class="text-2xl font-bold font-heading mb-2">The five-minute pause</h2>
+      <p class="text-sm text-muted dark:text-slate-400 mb-5">
+        Work through the three steps in order, or jump to the timer if you only have time for one thing.
+      </p>
+
+      <div class="rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900/40 p-5 md:p-7">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wide text-secondary">Step 1 · optional</p>
+          <h3 class="mt-1 text-xl font-bold font-heading text-heading dark:text-slate-200">What set it off?</h3>
+          <p class="mt-1 text-sm text-muted dark:text-slate-400">
+            Pick the closest situation. The response below comes from that trigger’s full guide — not from a hidden
+            diagnosis.
+          </p>
+          <div id="sos-triggers" class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Craving trigger">
+            {
+              triggers.map((trigger) => (
+                <button type="button" class={chipClass} data-trigger={trigger.slug} aria-pressed="false">
+                  {trigger.label}
+                </button>
+              ))
+            }
+          </div>
+          <div
+            id="sos-strategies"
+            class="mt-4 rounded-lg border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-900/60 p-4 text-sm"
+            aria-live="polite"
+          >
+            <p class="text-muted dark:text-slate-400">
+              No trigger selected. You can still use the timer — knowing the trigger helps you choose the replacement,
+              not whether you are allowed to pause.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 border-t border-gray-200 dark:border-slate-700 pt-6">
+          <p class="text-xs font-bold uppercase tracking-wide text-secondary">Step 2</p>
+          <h3 class="mt-1 text-xl font-bold font-heading text-heading dark:text-slate-200">Run the pause</h3>
+          <p class="mt-1 text-sm text-muted dark:text-slate-400">
+            Five minutes, one instruction at a time. You are not promising to quit forever in this moment; you are
+            postponing one decision.
+          </p>
+
+          <div class="mt-4 flex flex-wrap items-center gap-4">
+            <p id="sos-clock" class="font-heading text-4xl font-bold tabular-nums text-heading dark:text-slate-200">
+              05:00
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="sos-start" class="btn btn-primary">Start the pause</button>
+              <button type="button" id="sos-reset" class="btn btn-secondary">Reset</button>
+            </div>
+          </div>
+
+          <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-slate-700" aria-hidden="true">
+            <div id="sos-bar" class="h-full w-0 rounded-full bg-primary transition-[width] duration-200"></div>
+          </div>
+
+          <div
+            id="sos-step"
+            class="mt-4 rounded-lg border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-900/60 p-4"
+            aria-live="polite"
+          >
+            <p class="font-bold text-heading dark:text-slate-200">Ready when you are</p>
+            <p class="mt-1 text-sm text-muted dark:text-slate-400">
+              Press start. The first instruction appears immediately; the rest change about once a minute.
+            </p>
+          </div>
+
+          <div class="mt-4 flex items-center gap-4">
+            <div class="sos-breath flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-sky-200 dark:border-sky-800">
+              <div class="sos-breath-circle h-10 w-10 rounded-full bg-sky-200/80 dark:bg-sky-800/60"></div>
+            </div>
+            <p class="text-xs text-muted dark:text-slate-400">
+              Optional pacing: breathe in through your nose for about four seconds, out for about six. The circle
+              follows that rhythm. It is a comfort measure, not a treatment.
+            </p>
+          </div>
+
+          <noscript>
+            <p class="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+              The guided timer needs JavaScript. You can still use the steps in the table below with a phone timer:
+              name the craving, change your body, change your scene, give your mouth a job, breathe out longer than you
+              breathe in, and move.
+            </p>
+          </noscript>
+        </div>
+
+        <div class="mt-8 border-t border-gray-200 dark:border-slate-700 pt-6">
+          <p class="text-xs font-bold uppercase tracking-wide text-secondary">Step 3</p>
+          <h3 class="mt-1 text-xl font-bold font-heading text-heading dark:text-slate-200">After the five minutes</h3>
+          <p class="mt-1 text-sm text-muted dark:text-slate-400">
+            There is no right answer here. The point is to decide the next ten minutes, not the rest of your life.
+          </p>
+          <div id="sos-after" class="mt-3 flex flex-wrap gap-2" hidden>
+            <button type="button" class="btn btn-primary" data-outcome="eased">It eased</button>
+            <button type="button" class="btn btn-secondary" data-outcome="strong">It is still strong</button>
+            <button type="button" class="btn btn-secondary" data-outcome="slipped">I smoked</button>
+          </div>
+          <div id="sos-outcome" class="mt-4" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-4xl px-4 sm:px-6 py-8">
+      <div class="space-y-10">
+        <div>
+          <h2 class="text-2xl font-bold font-heading mb-4">Why a five-minute pause</h2>
+          <p class="text-muted dark:text-slate-400">
+            A single craving is usually short. Clinical quit-smoking guidance commonly describes an urge as building
+            over seconds or minutes, peaking, and then fading if you do not smoke — often within about five minutes,
+            though people report a wide range and some waves last considerably longer. The practical implication is
+            that you do not need to make the urge disappear. You need to survive the next few minutes without
+            deciding that it will last forever.
+          </p>
+          <p class="mt-3 text-muted dark:text-slate-400">
+            The five-minute frame is a coping device, not a law of biology. It gives the urge somewhere to go and gives
+            you a defined job. If the craving is still there at the end, that is information: it may be stacked on
+            hunger, tiredness, alcohol, anger or a situation that needs a different response. The tool is designed to
+            help you notice that, not to tell you the pause failed.
+          </p>
+          <p class="mt-3 text-muted dark:text-slate-400">
+            Delay is not suppression. You are not pretending the urge is absent; you are giving it the few minutes it
+            needs to change shape. The background craving of early withdrawal is a separate, slower curve — usually
+            strongest in the first week and easing over two to four weeks, with cue-triggered urges able to reappear
+            for months. The <a href="/withdrawal/timeline/" class={inline}>withdrawal timeline</a> describes that
+            longer curve.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold font-heading mb-4">What each step is doing</h2>
+          <p class="text-muted dark:text-slate-400">
+            The sequence is deliberately mechanical. When an urge is loud, a short instruction works better than a
+            principle. Each step changes one part of the loop.
+          </p>
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-left text-sm border-collapse">
+              <thead>
+                <tr class="border-b-2 border-gray-300 dark:border-slate-600">
+                  <th class={tableHead}>Step</th>
+                  <th class={tableHead}>What it changes</th>
+                  <th class={tableHead}>Examples</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class={tableRow}>
+                  <td class={`${tableCell} font-semibold text-heading dark:text-slate-300`}>Name it</td>
+                  <td class={tableCell}>
+                    Turns a command into an object you can observe. “This is a craving” is a description; “I need a
+                    cigarette” is an instruction.
+                  </td>
+                  <td class={tableCell}>Say it aloud, write one line, or text a support person.</td>
+                </tr>
+                <tr class={tableRow}>
+                  <td class={`${tableCell} font-semibold text-heading dark:text-slate-300`}>Change your body</td>
+                  <td class={tableCell}>
+                    Interrupts the physical loop that makes an urge feel urgent. A state change is often easier than
+                    an argument with yourself.
+                  </td>
+                  <td class={tableCell}>Stand up, walk to another room, climb stairs, cold water on the wrists.</td>
+                </tr>
+                <tr class={tableRow}>
+                  <td class={`${tableCell} font-semibold text-heading dark:text-slate-300`}>Change your scene</td>
+                  <td class={tableCell}>
+                    Puts distance between you and the cue. The kitchen, balcony, car or smoking area keeps reminding
+                    the brain what usually happens next.
+                  </td>
+                  <td class={tableCell}>Move to another room, step outside differently, change the route.</td>
+                </tr>
+                <tr class={tableRow}>
+                  <td class={`${tableCell} font-semibold text-heading dark:text-slate-300`}>Give your mouth a job</td>
+                  <td class={tableCell}>
+                    The hand-to-mouth part of the habit is real and responds to substitutes. It gives the hand and
+                    mouth something to do; it does not treat nicotine dependence.
+                  </td>
+                  <td class={tableCell}>Water, sugar-free gum, a mint, a toothpick.</td>
+                </tr>
+                <tr class={tableRow}>
+                  <td class={`${tableCell} font-semibold text-heading dark:text-slate-300`}>Breathe out longer</td>
+                  <td class={tableCell}>
+                    Slow exhaling reduces the physical arousal that makes an urge feel like an emergency. It is a
+                    comfort measure, not a cure.
+                  </td>
+                  <td class={tableCell}>About four seconds in through the nose, six seconds out, for a minute or two.</td>
+                </tr>
+                <tr>
+                  <td class={`${tableCell} font-semibold text-heading dark:text-slate-300`}>Move, then decide</td>
+                  <td class={tableCell}>
+                    A brisk walk is one of the most commonly recommended and most consistently reported ways to take
+                    the edge off a craving. Movement also marks the end of the pause.
+                  </td>
+                  <td class={tableCell}>Five minutes outside, a lap of the building, stairs, stretching.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3 text-sm text-muted dark:text-slate-400">
+            None of these steps has been tested here as a standalone treatment. The evidence base supports structured
+            behavioural support and, where appropriate, medication; this page is a way to use the behavioural
+            components already described in the <a href="/cravings/" class={inline}>cravings guide</a>.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold font-heading mb-4">If the urge is attached to something else</h2>
+          <p class="text-muted dark:text-slate-400">
+            Some cravings are mostly nicotine. Others arrive on top of a need that a cigarette was never going to
+            meet. If the pause keeps ending with the same feeling, check the layer underneath:
+          </p>
+          <ul class="mt-3 list-disc list-inside space-y-2 text-muted dark:text-slate-400">
+            <li>
+              <strong class="text-heading">Hunger or low energy.</strong> Eat something regular, drink water, and
+              protect sleep where you can. Tiredness lowers the capacity to ride out an urge.
+            </li>
+            <li>
+              <strong class="text-heading">Alcohol.</strong> Drinking is a consistently reported high-risk situation
+              because it lowers inhibition and is strongly paired with smoking. The
+              <a href="/triggers/alcohol/" class={inline}>alcohol trigger guide</a> has a plan for the first weeks.
+            </li>
+            <li>
+              <strong class="text-heading">Anger or conflict.</strong> The urge may be a familiar way to discharge
+              tension. Walk first, then deal with the conversation when the physical charge has dropped.
+            </li>
+            <li>
+              <strong class="text-heading">Loneliness or boredom.</strong> The cigarette may have been company or a
+              way to fill unstructured time. Replace the function, not just the cigarette.
+            </li>
+            <li>
+              <strong class="text-heading">A learned cue.</strong> Coffee, the car, the first break, the end of a meal.
+              These are conditioned associations, not character flaws; the <a href="/triggers/" class={inline}>trigger
+              pages</a> give a specific replacement for each.
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold font-heading mb-4">What this tool cannot do</h2>
+          <p class="text-muted dark:text-slate-400">
+            It cannot diagnose a craving, measure your dependence, decide whether medication is right for you, or
+            predict whether this attempt will succeed. It does not contain doses, strengths, tapering schedules or
+            injection instructions, and it does not tell you to start, stop or change a medicine.
+          </p>
+          <p class="mt-3 text-muted dark:text-slate-400">
+            If you use nicotine replacement or a prescription medicine, follow the product label and the instructions
+            from the pharmacist or prescriber who supplied it. Do not adjust it mid-urge because a web page suggested a
+            different sequence. The <a href="/medications/" class={inline}>medications section</a> explains the
+            classes at the level the evidence supports; the product-specific plan belongs with the label and a
+            clinician.
+          </p>
+          <p class="mt-3 text-muted dark:text-slate-400">
+            A written plan or a timer has not been tested as a standalone treatment. The evidence supports the
+            components — behavioural support, medication where suitable, and planning for high-risk situations — not
+            the paper or the countdown itself.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold font-heading mb-4">When to get more help</h2>
+          <p class="text-muted dark:text-slate-400">
+            Use the tool as often as it helps. Book a conversation with a clinician, pharmacist or quitline if:
+          </p>
+          <ul class="mt-3 list-disc list-inside space-y-2 text-muted dark:text-slate-400">
+            <li>cravings are overwhelming, constant, or repeatedly driving you back to smoking;</li>
+            <li>you are using the pause many times a day and it is no longer buying you anything;</li>
+            <li>low mood is deepening, or you have thoughts of harming yourself — treat this as urgent, not a routine appointment;</li>
+            <li>you are pregnant or breastfeeding and want to discuss cessation support or medicine;</li>
+            <li>you have a long-term condition or take other medicines and are unsure how quitting interacts with them.</li>
+          </ul>
+          <p class="mt-3 text-muted dark:text-slate-400">
+            A quitline can provide behavioural support by phone, and stop-smoking services can combine it with
+            medication where appropriate. In the US, 1-800-QUIT-NOW connects to state quitlines; in the UK, the NHS
+            stop-smoking service is free. Elsewhere, search for your national quitline or ask a pharmacist.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold font-heading mb-4">Questions people ask</h2>
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-bold font-heading mb-2">How long does a craving actually last?</h3>
+              <p class="text-muted dark:text-slate-400">
+                A single urge is commonly described as building over seconds or minutes, peaking and fading within
+                about five minutes, though people report a wide range. The background craving of early withdrawal is
+                longer: strongest in the first week, then less frequent and less intense over following weeks.
+                Cue-triggered urges can reappear for months. The
+                <a href="/withdrawal/timeline/" class={inline}>withdrawal timeline</a> separates the two curves.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold font-heading mb-2">Does a timer really help?</h3>
+              <p class="text-muted dark:text-slate-400">
+                It makes the delay concrete. “I will decide in five minutes” is a smaller instruction than “I will
+                never smoke again”, and it gives the urge a defined window. That is a coping strategy, not a proven
+                treatment on its own. If a timer makes you more focused on the craving, use a physical task instead.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold font-heading mb-2">What if it is still strong after five minutes?</h3>
+              <p class="text-muted dark:text-slate-400">
+                Run another five minutes, change the step, or deal with the layer underneath — hunger, alcohol,
+                exhaustion, a conflict. Some urges arrive in sets. If they are frequent and intense, or you keep
+                returning to smoking, that is a reason to ask for more support, not evidence that you failed the
+                exercise.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold font-heading mb-2">Should I avoid my triggers instead?</h3>
+              <p class="text-muted dark:text-slate-400">
+                In the first days, avoiding the hardest situations is sensible; there is no prize for testing yourself
+                at a smoky party on day two. Later, planned exposure with a coping plan is what weakens the
+                association. The difference between exposure and a dare is preparation: you know the trigger is
+                coming, you know what you will do, and you have an exit.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold font-heading mb-2">Can I use this while using nicotine replacement?</h3>
+              <p class="text-muted dark:text-slate-400">
+                The page does not give dosing advice and cannot tell you whether your symptoms are withdrawal or a
+                product effect. Use NRT as the label and the pharmacist or prescriber instructed. If you are unsure
+                whether a symptom is related to the product, ask them rather than changing the schedule yourself.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold font-heading mb-2">What if I smoke during the pause?</h3>
+              <p class="text-muted dark:text-slate-400">
+                A slip is information, not a verdict. One cigarette does not erase the quit or prove that you cannot
+                do it. The useful question is what the moment needed that the plan did not provide. Read
+                <a href="/questions/lapse-vs-relapse/" class={inline}>lapse versus relapse</a> and
+                <a href="/questions/how-to-restart-after-relapse/" class={inline}>how to restart</a>, then make the
+                next decision.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold font-heading mb-2">Is anything I choose stored?</h3>
+              <p class="text-muted dark:text-slate-400">
+                No. The tool runs in your browser, keeps its state in memory only, and sends nothing. If you reload or
+                navigate away, the timer and your trigger selection are gone.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav aria-label="Related guides" class="mx-auto max-w-4xl px-4 sm:px-6 pb-4">
+      <div class="rounded-lg border border-gray-200 dark:border-slate-700 p-6">
+        <p class="text-xl font-bold font-heading mb-4">Related guides</p>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <a
+            href="/cravings/"
+            class="rounded-lg border border-gray-200 dark:border-slate-700 p-4 no-underline hover:-translate-y-1 transition duration-200"
+          >
+            <h3 class="font-bold font-heading text-heading mb-1">Cravings and triggers</h3>
+            <p class="text-sm text-muted dark:text-slate-400">Why urges happen, how long they last and how to ride one out without smoking.</p>
+          </a>
+          <a
+            href="/triggers/"
+            class="rounded-lg border border-gray-200 dark:border-slate-700 p-4 no-underline hover:-translate-y-1 transition duration-200"
+          >
+            <h3 class="font-bold font-heading text-heading mb-1">Smoking triggers</h3>
+            <p class="text-sm text-muted dark:text-slate-400">Fifteen situations, each with a specific replacement and the limits of the evidence.</p>
+          </a>
+          <a
+            href="/first-72-hours/"
+            class="rounded-lg border border-gray-200 dark:border-slate-700 p-4 no-underline hover:-translate-y-1 transition duration-200"
+          >
+            <h3 class="font-bold font-heading text-heading mb-1">The first 72 hours</h3>
+            <p class="text-sm text-muted dark:text-slate-400">The peak of the withdrawal curve, and what to do when a craving hits.</p>
+          </a>
+          <a
+            href="/withdrawal/cravings/"
+            class="rounded-lg border border-gray-200 dark:border-slate-700 p-4 no-underline hover:-translate-y-1 transition duration-200"
+          >
+            <h3 class="font-bold font-heading text-heading mb-1">Withdrawal: cravings</h3>
+            <p class="text-sm text-muted dark:text-slate-400">The symptom page: what is documented, what people report and when to seek advice.</p>
+          </a>
+          <a
+            href="/quit-plan/"
+            class="rounded-lg border border-gray-200 dark:border-slate-700 p-4 no-underline hover:-translate-y-1 transition duration-200"
+          >
+            <h3 class="font-bold font-heading text-heading mb-1">Quit plan builder</h3>
+            <p class="text-sm text-muted dark:text-slate-400">Print a one-page plan with your date, method, triggers and support contact.</p>
+          </a>
+          <a
+            href="/tools/"
+            class="rounded-lg border border-gray-200 dark:border-slate-700 p-4 no-underline hover:-translate-y-1 transition duration-200"
+          >
+            <h3 class="font-bold font-heading text-heading mb-1">All quit tools</h3>
+            <p class="text-sm text-muted dark:text-slate-400">The paper-and-pen versions of the trigger map, craving journal and money counter.</p>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <Sources sources={pageSources} />
+    <EvidenceBehind ids={evidenceIdsFor(Astro.url.pathname)} />
+    <CallToAction
+      title="A craving is a wave, not an instruction"
+      subtitle="Use the pause when the urge is loud, and the longer guides when you want to understand the pattern."
+      actions={[
+        { variant: 'primary', text: 'Read the Cravings Guide', href: '/cravings/' },
+        { text: 'Map Your Triggers', href: '/triggers/' },
+      ]}
+    />
+
+    <ReviewStatement updated={reviewed} />
+  </div>
+
+  <script type="application/json" id="sos-data" set:html={JSON.stringify(toolData).replace(/</g, '\\u003c')}></script>
+
+  <script>
+    const DATA = JSON.parse(document.getElementById('sos-data')?.textContent || '{}');
+    const TRIGGERS = new Map((DATA.triggers || []).map((trigger) => [trigger.slug, trigger]));
+
+    const DURATION = 5 * 60 * 1000;
+    const STEPS = [
+      {
+        at: 0,
+        title: 'Name it',
+        body: 'Say or write: “This is a craving. It is not an instruction.” Naming the state creates a small distance between the urge and the decision.',
+      },
+      {
+        at: 60,
+        title: 'Change your body',
+        body: 'Stand up, walk to another room, climb a flight of stairs, or run cold water over your wrists. A change in physical state interrupts the loop more reliably than an argument with yourself.',
+      },
+      {
+        at: 120,
+        title: 'Change your scene',
+        body: 'If the urge is tied to the kitchen, the balcony or the car, leave that place. Distance from the cue buys you the next few minutes.',
+      },
+      {
+        at: 180,
+        title: 'Give your mouth a job',
+        body: 'Water, sugar-free gum, a mint or a toothpick. The hand-to-mouth part of the habit is real, and it responds to substitutes.',
+      },
+      {
+        at: 240,
+        title: 'Breathe, move, then decide',
+        body: 'Breathe out for longer than you breathe in, then walk if you can. At the end of the five minutes, decide the next ten minutes — not the rest of your life.',
+      },
+    ];
+
+    const OUTCOMES = {
+      eased:
+        'The wave changed shape. That is what cravings usually do when they are not fed. Note what you did while it was here — the trigger, the step that helped, how long it took. That record is more useful than a memory of “it was awful”.',
+      strong:
+        'It is still here. That does not mean the pause failed: some urges last longer, arrive in sets, or sit on top of hunger, anger, alcohol or exhaustion. Run another five minutes, change the step, or contact a quitline or clinician. Do not test yourself with “just one” to see whether it has gone.',
+      slipped:
+        'A slip is information, not a verdict. One cigarette does not erase the quit or prove that you cannot do it. The useful question is what the moment needed that the plan did not provide. Read lapse versus relapse, then make the next decision.',
+    };
+
+    let trigger = null;
+    let timerId = null;
+    let deadline = 0;
+    let remaining = DURATION;
+    let running = false;
+    let clock = null;
+    let bar = null;
+    let stepBox = null;
+    let startButton = null;
+    let after = null;
+    let outcome = null;
+
+    function node(tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text !== undefined) element.textContent = text;
+      return element;
+    }
+
+    function format(ms) {
+      const total = Math.max(0, Math.ceil(ms / 1000));
+      const minutes = Math.floor(total / 60);
+      const seconds = total % 60;
+      return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+
+    function stepFor(elapsed) {
+      let current = STEPS[0];
+      for (const step of STEPS) {
+        if (elapsed >= step.at * 1000) current = step;
+      }
+      return current;
+    }
+
+    function renderTimer() {
+      if (!clock || !bar || !stepBox) return;
+      const elapsed = DURATION - remaining;
+      clock.textContent = format(remaining);
+      bar.style.width = `${Math.min(100, (elapsed / DURATION) * 100)}%`;
+
+      if (remaining <= 0) {
+        stepBox.textContent = '';
+        stepBox.appendChild(node('p', 'font-bold text-heading dark:text-slate-200', 'Time’s up'));
+        stepBox.appendChild(
+          node(
+            'p',
+            'mt-1 text-sm text-muted dark:text-slate-400',
+            'The urge may have changed shape — weaker, stronger, or simply different. Decide what happens in the next ten minutes, not the next ten years.'
+          )
+        );
+        return;
+      }
+
+      const step = stepFor(elapsed);
+      stepBox.textContent = '';
+      stepBox.appendChild(node('p', 'font-bold text-heading dark:text-slate-200', step.title));
+      stepBox.appendChild(node('p', 'mt-1 text-sm text-muted dark:text-slate-400', step.body));
+    }
+
+    function stopTimer() {
+      if (timerId) {
+        window.clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function finishTimer() {
+      stopTimer();
+      running = false;
+      remaining = 0;
+      renderTimer();
+      if (startButton) startButton.textContent = 'Go again';
+      if (after) after.hidden = false;
+      if (outcome) outcome.textContent = '';
+    }
+
+    function tick() {
+      const left = deadline - Date.now();
+      if (left <= 0) {
+        finishTimer();
+        return;
+      }
+      remaining = left;
+      renderTimer();
+    }
+
+    function startTimer() {
+      if (running) {
+        remaining = Math.max(0, deadline - Date.now());
+        stopTimer();
+        running = false;
+        if (startButton) startButton.textContent = 'Resume';
+        return;
+      }
+
+      if (remaining <= 0) remaining = DURATION;
+      deadline = Date.now() + remaining;
+      running = true;
+      if (startButton) startButton.textContent = 'Pause';
+      if (after) after.hidden = true;
+      if (outcome) outcome.textContent = '';
+      renderTimer();
+      tick();
+      timerId = window.setInterval(tick, 200);
+    }
+
+    function resetTimer() {
+      stopTimer();
+      running = false;
+      remaining = DURATION;
+      deadline = 0;
+      if (startButton) startButton.textContent = 'Start the pause';
+      if (after) after.hidden = true;
+      if (outcome) outcome.textContent = '';
+      renderTimer();
+      if (stepBox) {
+        stepBox.textContent = '';
+        stepBox.appendChild(node('p', 'font-bold text-heading dark:text-slate-200', 'Ready when you are'));
+        stepBox.appendChild(
+          node(
+            'p',
+            'mt-1 text-sm text-muted dark:text-slate-400',
+            'Press start. The first instruction appears immediately; the rest change about once a minute.'
+          )
+        );
+      }
+    }
+
+    function selectTrigger(slug) {
+      trigger = trigger === slug ? null : slug;
+      document.querySelectorAll('#sos-triggers [data-trigger]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.trigger === trigger));
+      });
+      renderStrategies();
+    }
+
+    function renderStrategies() {
+      const panel = document.getElementById('sos-strategies');
+      if (!panel) return;
+      panel.textContent = '';
+
+      if (!trigger) {
+        panel.appendChild(
+          node(
+            'p',
+            'text-muted dark:text-slate-400',
+            'No trigger selected. You can still use the timer — knowing the trigger helps you choose the replacement, not whether you are allowed to pause.'
+          )
+        );
+        return;
+      }
+
+      const record = TRIGGERS.get(trigger);
+      if (!record) return;
+
+      const heading = node('p', 'font-bold text-heading dark:text-slate-200', 'While this one passes');
+      panel.appendChild(heading);
+
+      const list = node('ul', 'mt-2 list-disc list-inside space-y-1 text-muted dark:text-slate-400');
+      for (const strategy of record.strategies || []) {
+        list.appendChild(node('li', '', strategy));
+      }
+      panel.appendChild(list);
+
+      const link = node('a', 'mt-3 inline-block text-sm text-primary underline decoration-1 underline-offset-2', `Read the full ${record.label.toLowerCase()} guide`);
+      link.href = record.href;
+      panel.appendChild(link);
+    }
+
+    function chooseOutcome(kind) {
+      if (!outcome) return;
+      outcome.textContent = '';
+      const message = OUTCOMES[kind];
+      if (!message) return;
+
+      const tone =
+        kind === 'slipped'
+          ? 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30'
+          : kind === 'strong'
+            ? 'border-sky-300 bg-sky-50 dark:border-sky-800 dark:bg-sky-950/30'
+            : 'border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/30';
+      const box = node('div', `rounded-lg border p-4 text-sm ${tone}`);
+      box.appendChild(node('p', 'font-bold text-heading dark:text-slate-200', kind === 'eased' ? 'Good — note what helped' : kind === 'strong' ? 'Still strong' : 'A slip'));
+      box.appendChild(node('p', 'mt-1 text-muted dark:text-slate-400', message));
+
+      if (kind === 'slipped') {
+        const links = node('p', 'mt-2 text-sm');
+        const lapse = node('a', 'text-primary underline decoration-1 underline-offset-2', 'Lapse versus relapse');
+        lapse.href = '/questions/lapse-vs-relapse/';
+        const restart = node('a', 'ml-3 text-primary underline decoration-1 underline-offset-2', 'How to restart');
+        restart.href = '/questions/how-to-restart-after-relapse/';
+        links.appendChild(lapse);
+        links.appendChild(restart);
+        box.appendChild(links);
+      }
+
+      if (kind === 'strong') {
+        const links = node('p', 'mt-2 text-sm');
+        const triggerMap = node('a', 'text-primary underline decoration-1 underline-offset-2', 'Map the trigger');
+        triggerMap.href = '/triggers/';
+        const support = node('a', 'ml-3 text-primary underline decoration-1 underline-offset-2', 'Get more support');
+        support.href = '/quit-smoking/';
+        links.appendChild(triggerMap);
+        links.appendChild(support);
+        box.appendChild(links);
+      }
+
+      outcome.appendChild(box);
+    }
+
+    function init() {
+      const root = document.getElementById('craving-sos-page');
+      if (!root) return;
+      if (root.dataset.bound === 'true') return;
+
+      // A <ClientRouter /> navigation replaces the DOM; this module can be
+      // re-executed while the old interval still points at detached nodes.
+      stopTimer();
+      root.dataset.bound = 'true';
+
+      clock = document.getElementById('sos-clock');
+      bar = document.getElementById('sos-bar');
+      stepBox = document.getElementById('sos-step');
+      startButton = document.getElementById('sos-start');
+      after = document.getElementById('sos-after');
+      outcome = document.getElementById('sos-outcome');
+
+      trigger = null;
+      remaining = DURATION;
+      running = false;
+      resetTimer();
+      renderStrategies();
+
+      document.querySelectorAll('#sos-triggers [data-trigger]').forEach((button) => {
+        button.addEventListener('click', () => selectTrigger(button.dataset.trigger));
+      });
+
+      startButton?.addEventListener('click', startTimer);
+      document.getElementById('sos-reset')?.addEventListener('click', resetTimer);
+
+      document.querySelectorAll('#sos-after [data-outcome]').forEach((button) => {
+        button.addEventListener('click', () => chooseOutcome(button.dataset.outcome));
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+    document.addEventListener('astro:page-load', init);
+  </script>
+
+  <style>
+    .sos-chip[aria-pressed='true'] {
+      border-color: #0284c7;
+      background-color: #f0f9ff;
+      color: #0c4a6e;
+    }
+    :global(.dark) .sos-chip[aria-pressed='true'] {
+      border-color: #38bdf8;
+      background-color: rgba(14, 116, 144, 0.25);
+      color: #e0f2fe;
+    }
+    @keyframes sos-breathe {
+      0%,
+      100% {
+        transform: scale(0.7);
+      }
+      40% {
+        transform: scale(1);
+      }
+    }
+    .sos-breath-circle {
+      animation: sos-breathe 10s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sos-breath-circle {
+        animation: none;
+      }
+    }
+  </style>
+</Layout>

@@ -20,6 +20,10 @@
         "label": "NRT vs Varenicline for Quitting Smoking"
       },
       {
+        "url": "/craving-sos/",
+        "label": "Craving SOS"
+      },
+      {
         "url": "/cravings/",
         "label": "Cravings, triggers and relapse prevention"
       },
@@ -231,6 +235,10 @@
       }
     ],
     "R-007": [
+      {
+        "url": "/craving-sos/",
+        "label": "Craving SOS"
+      },
       {
         "url": "/cravings/",
         "label": "Cravings, triggers and relapse prevention"
@@ -802,6 +810,10 @@
         "label": "Varenicline vs Cytisine vs Bupropion"
       },
       {
+        "url": "/craving-sos/",
+        "label": "Craving SOS"
+      },
+      {
         "url": "/cravings/",
         "label": "Cravings, triggers and relapse prevention"
       },
@@ -1115,6 +1127,10 @@
       {
         "url": "/comparisons/varenicline-vs-cytisine-vs-bupropion/",
         "label": "Varenicline vs Cytisine vs Bupropion"
+      },
+      {
+        "url": "/craving-sos/",
+        "label": "Craving SOS"
       },
       {
         "url": "/cravings/",
@@ -1451,6 +1467,12 @@
       "R-012",
       "R-014",
       "R-015"
+    ],
+    "/craving-sos/": [
+      "R-001",
+      "R-007",
+      "R-012",
+      "R-014"
     ],
     "/cravings/": [
       "R-001",
