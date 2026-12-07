@@ -152,7 +152,7 @@ Cytisine is the opposite case: it is cheap, and in some countries it is sold in 
 
 Bupropion is generic and usually inexpensive, but it is prescription-only and not licensed for cessation everywhere. Its cost advantage is smaller than cytisine's and its evidence base is older than varenicline's.
 
-Guideline positions reflect those differences rather than a single ranking. WHO (2024) recommends varenicline, NRT, bupropion and cytisine. USPSTF (2021) recommends varenicline and bupropion, and does not cover cytisine because it is not FDA-approved. NICE NG209 recommends varenicline, combination NRT and bupropion. The [medications pillar](/medications/) sets out the full comparison, including NRT.
+Guideline positions reflect those differences rather than a single ranking. WHO (2024) recommends varenicline, NRT, bupropion and cytisine. USPSTF (2021) recommends varenicline and bupropion, and does not cover cytisine because it is not FDA-approved. NICE NG209 recommends varenicline, combination NRT and bupropion, and since its February 2025 update also recommends cytisinicline (cytisine) for adults; it is not offered to people under 18 or aged 66 and over. The [medications pillar](/medications/) sets out the full comparison, including NRT.
 
 ## Who each option might suit
 

@@ -17,8 +17,8 @@
   ],
   "limitations": "Information only, not individual advice. Availability, regulation and dosing differ between countries; check local status with a healthcare professional.",
   "commonAdverseEffects": "Nausea, dry mouth, sleep disturbance and headache are the most commonly reported effects. Gastrointestinal upset is the most frequent reason for stopping.",
-  "safetyConsiderations": "Typical courses are short (around 3–4 weeks). Availability and regulatory status differ between countries; it is not FDA-approved in the US. Discuss with a pharmacist or doctor, and report side effects as with any medication.",
-  "guidelineStatus": "Recommended by WHO (2024) for adult tobacco users. USPSTF (US) does not cover it because it is not FDA-approved.",
+  "safetyConsiderations": "Typical courses are short (around 3–4 weeks). Availability and regulatory status differ between countries; it is not FDA-approved in the US. NICE NG209 (updated February 2025) does not offer cytisinicline to people under 18 or aged 66 and over. Discuss with a pharmacist or doctor, and report side effects as with any medication.",
+  "guidelineStatus": "Recommended by WHO (2024) for adult tobacco users and by NICE NG209 as cytisinicline (added February 2025; not offered under 18 or at 66 and over). USPSTF (US) does not cover it because it is not FDA-approved.",
   "comparisonNote": "Cochrane evidence shows cytisine increases quit success versus placebo, and one large trial found it superior to nicotine replacement. Against varenicline, a 2021 trial did not demonstrate non-inferiority, but cytisine caused fewer reported adverse events and costs substantially less.",
   "relatedComparison": {
     "label": "Varenicline vs cytisine vs bupropion",
