@@ -83,7 +83,7 @@ There is no version of this where waiting until after the operation is the bette
 
 ## Medication around the operation
 
-The cessation medicines are the same class-level options described elsewhere on this site: nicotine replacement therapy, varenicline, bupropion and, where licensed, cytisine, combined with behavioural support. NICE NG209 recommends that combination for adults who want to stop.
+The cessation medicines are the same class-level options described elsewhere on this site: nicotine replacement therapy, varenicline, bupropion and, where licensed, cytisinicline (cytisine), combined with behavioural support. NICE NG209 recommends that combination for adults who want to stop; cytisinicline was added in February 2025 and is not offered to people under 18 or aged 66 and over.
 
 Around surgery, three practical points matter more than the choice of product.
 

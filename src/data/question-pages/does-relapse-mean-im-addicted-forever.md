@@ -26,7 +26,7 @@
       "heading": "What nicotine dependence actually is",
       "paragraphs": [
         "Nicotine dependence involves repeated use, withdrawal when you stop, and learned associations between smoking and daily routines. It is not a character flaw, and it is not a measure of how much you love your family or how strong you are.",
-        "Dependence can be treated. Behavioural support helps people recognise triggers and build alternatives, and medication reduces withdrawal and cravings. NICE recommends a range of options, including nicotine replacement therapy, varenicline, bupropion and cytisinicline, combined with behavioural support. WHO similarly recommends combining behavioural support with pharmacotherapy.",
+        "Dependence can be treated. Behavioural support helps people recognise triggers and build alternatives, and medication reduces withdrawal and cravings. NICE recommends a range of options, including nicotine replacement therapy, varenicline, bupropion and cytisinicline, combined with behavioural support; cytisinicline is not offered under 18 or at 66 and over. WHO similarly recommends combining behavioural support with pharmacotherapy.",
         "Treatment does not erase the memory of smoking, and it does not make the decision for you. It changes the difficulty of the task. That is why a relapse is not evidence that treatment cannot work; it may be evidence that the plan needs review."
       ]
     },
