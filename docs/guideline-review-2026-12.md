@@ -56,4 +56,11 @@ Method: fetched the official publication/guidance pages with `web_fetch` on 2026
 - `docs/guideline-review-2026-12.md` (this file)
 - `docs/nightly-progress.md`
 
+## N31 follow-up — site-wide NG209 wording (2026-12-08)
+
+- Re-read recommendations 1.12.2, 1.12.4, 1.12.5 and 1.12.8 from the treating chapter fetched on 2026-12-07. These are the source for the wording added to the population, question and quit-smoking pages.
+- Added cytisinicline (cytisine), the February 2025 addition and the 18/66 limits wherever a page states NG209's medication options. Left the 1.17.2 relapse-prevention wording unchanged: it still offers only varenicline, NRT or bupropion.
+- Files changed: 17 population records, `src/data/question-pages/does-relapse-mean-im-addicted-forever.md`, `src/pages/quit-smoking.astro`.
+- No new pages, no pregnancy copy change, no dose or efficacy claims.
+
 Next quarterly review due: March 2027.
