@@ -9,7 +9,7 @@ import { SITE } from 'astrowind:config';
 import { authorRef, dateFields } from '~/utils/schema';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 
-const triggers = (await getCollection('triggers')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const triggers = (await getCollection('trigger')).sort((a, b) => a.data.title.localeCompare(b.data.title));
 
 const metadata = {
   title: 'Smoking Triggers | Quit Smoking Hub',

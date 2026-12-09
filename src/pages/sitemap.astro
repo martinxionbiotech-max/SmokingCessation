@@ -32,6 +32,7 @@ const SINGLE = [
 ];
 
 const STATIC_PAGES = [
+  ['Home', '/'],
   ['Start Here', '/start/'],
   ['How to Quit Smoking', '/quit-smoking/'],
   ['How to Choose a Quit Method', '/methods/choosing-a-method/'],
@@ -43,8 +44,12 @@ const STATIC_PAGES = [
   ['Methodology', '/methodology/'],
   ['Editorial and Medical Review Policy', '/editorial-policy/'],
   ['About', '/about/'],
+  ['Contact', '/contact/'],
   ['Medical Disclaimer', '/disclaimer/'],
   ['Privacy Policy', '/privacy/'],
+  ['Terms of Use', '/terms/'],
+  ['Cookie Policy', '/cookies/'],
+  ['Sitemap', '/sitemap/'],
 ];
 
 const sections = await Promise.all(
@@ -94,7 +99,16 @@ const medicationSection = {
 // stay adjacent without duplicating any entry.
 const allSections = [sections[0], medicationSection, ...sections.slice(1)];
 
-const total = allSections.reduce((n, s) => n + s.count, 0) + SINGLE.length + STATIC_PAGES.length;
+// Count unique linked pages, including the hub links in the section headings.
+// A bare sum of the child counts undercounts the page by the ten hub links and
+// double-counts /questions/, which is both a section hub and a single entry.
+const linkedHrefs = new Set([
+  ...allSections.map((s) => s.base),
+  ...allSections.flatMap((s) => s.items.map((it) => it.href)),
+  ...SINGLE.map((s) => s.href),
+  ...STATIC_PAGES.map(([, href]) => href),
+]);
+const total = linkedHrefs.size;
 
 const metadata = {
   title: `Sitemap — all ${total} pages | Quit Smoking Hub`,
@@ -129,7 +143,7 @@ const pageSchema = {
     <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Sitemap</h1>
     <p class="mt-4 text-muted">
       Every published page on the site, grouped by section and listed alphabetically.
-      <strong class="text-default">{total}</strong> pages in {allSections.length + SINGLE.length} sections.
+      <strong class="text-default">{total}</strong> pages in {allSections.length + SINGLE.length + 1} sections.
       Crawlers should use <a class="underline" href="/sitemap-index.xml">sitemap-index.xml</a>.
     </p>
 
