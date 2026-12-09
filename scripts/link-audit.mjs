@@ -183,7 +183,8 @@ for (const hub of HUBS) {
     return rest.length > 0 && !rest.includes('/');
   });
   const missing = children.filter((child) => !linked.has(child.url)).map((child) => child.url);
-  if (missing.length) hubProblems.push(`${hub}: missing ${missing.length}/${children.length} child links — ${missing.join(', ')}`);
+  if (missing.length)
+    hubProblems.push(`${hub}: missing ${missing.length}/${children.length} child links — ${missing.join(', ')}`);
 }
 
 let sitemapUrls = [];
@@ -207,9 +208,7 @@ let htmlSitemapLinks = new Set();
 if (pages.has('/sitemap/')) {
   htmlSitemapLinks = new Set(pages.get('/sitemap/').mainLinks);
 }
-const htmlSitemapMissing = [...indexableUrls]
-  .filter((url) => url !== '/sitemap/' && !htmlSitemapLinks.has(url))
-  .sort();
+const htmlSitemapMissing = [...indexableUrls].filter((url) => url !== '/sitemap/' && !htmlSitemapLinks.has(url)).sort();
 
 const problems = [
   ...broken.map((entry) => `broken link: ${entry.from} -> ${entry.href}`),
