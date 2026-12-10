@@ -30,7 +30,7 @@
     { "label": "Green et al., Drug Alcohol Depend (2023) — ADHD symptoms and smoking outcomes in a varenicline trial", "url": "https://doi.org/10.1016/j.drugalcdep.2023.109798" },
     { "label": "Nicotine effects on adults with attention-deficit/hyperactivity disorder (Psychopharmacology, 1996)", "url": "https://pubmed.ncbi.nlm.nih.gov/8741955/" },
     { "label": "ADHD and early initiation of cigarette smoking in children and adolescents (JAACAP, 1997)", "url": "https://pubmed.ncbi.nlm.nih.gov/9000779/" },
-    { "label": "Anthenelli et al., The Lancet (2016) — EAGLES trial of varenicline, bupropion and nicotine patch", "url": "https://doi.org/10.1016/S0140-6736(16)30272-9" },
+    { "label": "Anthenelli et al., The Lancet (2016) — EAGLES trial of varenicline, bupropion and nicotine patch", "url": "https://doi.org/10.1016/S0140-6736(16)30272-0" },
     { "label": "WHO — Clinical treatment guideline for tobacco cessation in adults (2024)", "url": "https://www.who.int/publications/i/item/9789240096431" },
     { "label": "USPSTF — Tobacco smoking cessation in adults, including pregnant persons (2021)", "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/tobacco-use-in-adults-and-pregnant-women-counseling-and-interventions" }
   ],

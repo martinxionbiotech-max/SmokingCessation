@@ -1413,6 +1413,14 @@
       {
         "url": "/medications/",
         "label": "Quit smoking medications"
+      },
+      {
+        "url": "/populations/adhd/",
+        "label": "Quitting Smoking with ADHD"
+      },
+      {
+        "url": "/populations/mental-health-conditions/",
+        "label": "Quitting with Mental Health Conditions"
       }
     ],
     "R-016": [
@@ -1670,7 +1678,8 @@
       "R-007",
       "R-010",
       "R-012",
-      "R-014"
+      "R-014",
+      "R-015"
     ],
     "/comparisons/varenicline-vs-cytisine-vs-bupropion/": [
       "R-003",
@@ -1961,7 +1970,8 @@
     ],
     "/populations/adhd/": [
       "R-012",
-      "R-014"
+      "R-014",
+      "R-015"
     ],
     "/questions/do-i-need-a-doctor-to-quit-smoking/": [
       "R-012",

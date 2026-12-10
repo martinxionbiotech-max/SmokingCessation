@@ -26,7 +26,7 @@
     { "label": "USPSTF — Tobacco smoking cessation in adults, including pregnant persons (2021)", "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/tobacco-use-in-adults-and-pregnant-women-counseling-and-interventions" },
     { "label": "NICE NG209 — Tobacco: preventing uptake, promoting quitting and treating dependence", "url": "https://www.nice.org.uk/guidance/ng209" },
     { "label": "Taylor et al., BMJ (2014) — Change in mental health after smoking cessation: systematic review and meta-analysis", "url": "https://doi.org/10.1136/bmj.g1151" },
-    { "label": "Anthenelli et al., The Lancet (2016) — EAGLES trial of varenicline, bupropion and nicotine patch", "url": "https://doi.org/10.1016/S0140-6736(16)30272-9" },
+    { "label": "Anthenelli et al., The Lancet (2016) — EAGLES trial of varenicline, bupropion and nicotine patch", "url": "https://doi.org/10.1016/S0140-6736(16)30272-0" },
     { "label": "Cochrane — Nicotine receptor partial agonists for smoking cessation (R-002)", "url": "https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD006103.pub4/full" },
     { "label": "Cochrane — Antidepressants for smoking cessation (R-003)", "url": "https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD000031.pub3/full" },
     { "label": "Hughes JR (2007) — Effects of abstinence from tobacco: valid symptoms and time course (R-007)", "url": "https://academic.oup.com/ntr/article/9/3/315/1071235" },
