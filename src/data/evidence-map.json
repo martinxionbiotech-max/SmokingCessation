@@ -264,6 +264,10 @@
         "label": "Quitting with Mental Health Conditions"
       },
       {
+        "url": "/populations/shift-workers/",
+        "label": "Quitting Smoking When You Work Shifts"
+      },
+      {
         "url": "/populations/tuberculosis/",
         "label": "Quitting Smoking with Tuberculosis"
       },
@@ -562,6 +566,10 @@
         "label": "Quitting Smoking with Psoriasis"
       },
       {
+        "url": "/populations/shift-workers/",
+        "label": "Quitting Smoking When You Work Shifts"
+      },
+      {
         "url": "/populations/surgery/",
         "label": "Quitting Smoking Before Surgery"
       },
@@ -858,12 +866,20 @@
         "label": "Quitting Smoking with ADHD"
       },
       {
+        "url": "/populations/alcohol-settings/",
+        "label": "Quitting Smoking in Drinking Settings"
+      },
+      {
         "url": "/populations/asthma/",
         "label": "Quitting Smoking with Asthma"
       },
       {
         "url": "/populations/cancer-diagnosis/",
         "label": "Quitting Smoking After a Cancer Diagnosis"
+      },
+      {
+        "url": "/populations/carers/",
+        "label": "Quitting Smoking When You Are a Carer"
       },
       {
         "url": "/populations/copd/",
@@ -928,6 +944,10 @@
       {
         "url": "/populations/rheumatoid-arthritis/",
         "label": "Smoking and Rheumatoid Arthritis"
+      },
+      {
+        "url": "/populations/shift-workers/",
+        "label": "Quitting Smoking When You Work Shifts"
       },
       {
         "url": "/populations/surgery/",
@@ -1185,12 +1205,20 @@
         "label": "Quitting Smoking with ADHD"
       },
       {
+        "url": "/populations/alcohol-settings/",
+        "label": "Quitting Smoking in Drinking Settings"
+      },
+      {
         "url": "/populations/asthma/",
         "label": "Quitting Smoking with Asthma"
       },
       {
         "url": "/populations/cancer-diagnosis/",
         "label": "Quitting Smoking After a Cancer Diagnosis"
+      },
+      {
+        "url": "/populations/carers/",
+        "label": "Quitting Smoking When You Are a Carer"
       },
       {
         "url": "/populations/copd/",
@@ -1251,6 +1279,10 @@
       {
         "url": "/populations/rheumatoid-arthritis/",
         "label": "Smoking and Rheumatoid Arthritis"
+      },
+      {
+        "url": "/populations/shift-workers/",
+        "label": "Quitting Smoking When You Work Shifts"
       },
       {
         "url": "/populations/surgery/",
@@ -1730,6 +1762,12 @@
       "R-012",
       "R-014"
     ],
+    "/populations/shift-workers/": [
+      "R-007",
+      "R-010",
+      "R-012",
+      "R-014"
+    ],
     "/populations/tuberculosis/": [
       "R-007",
       "R-010",
@@ -1972,6 +2010,14 @@
       "R-012",
       "R-014",
       "R-015"
+    ],
+    "/populations/alcohol-settings/": [
+      "R-012",
+      "R-014"
+    ],
+    "/populations/carers/": [
+      "R-012",
+      "R-014"
     ],
     "/questions/do-i-need-a-doctor-to-quit-smoking/": [
       "R-012",
